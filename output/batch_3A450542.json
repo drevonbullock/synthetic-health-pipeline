@@ -1,0 +1,362 @@
+{
+  "batch_id": "3A450542",
+  "generated_at": "2026-03-11T21:07:10.719217",
+  "total_conversations": 3,
+  "batch_spec": {
+    "turn_range": "12\u201316",
+    "gender_mix": "Mixed"
+  },
+  "conversations": [
+    {
+      "conversation_id": "89fcb702-135c-431a-b226-2fa49a6c7c97",
+      "metadata": {
+        "patient_id": "4EAE765E",
+        "patient_name": "Eduardo Flores",
+        "age": 46,
+        "gender": "Male",
+        "language": "Spanish",
+        "condition": "Rheumatoid Arthritis",
+        "visit_type": "Follow-up visit",
+        "chief_complaint": "general fatigue",
+        "doctor": "Dra. Sof\u00eda Mendoza",
+        "specialty": "Medicina Interna",
+        "vitals": {
+          "blood_pressure": "126/73 mmHg",
+          "heart_rate": "65 bpm",
+          "temperature": "98.4F",
+          "weight": "172 lbs",
+          "height": "5'4\"",
+          "bmi": 29.5
+        },
+        "current_medications": [
+          "Multivitamin daily",
+          "None currently"
+        ],
+        "allergies": "Sulfa drugs",
+        "generated_at": "2026-03-11T21:07:07.064470"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Buenos d\u00edas, Eduardo. Me da mucho gusto verlo de nuevo. Veo que viene por fatiga general. Cu\u00e9nteme, \u00bfc\u00f3mo se ha sentido desde nuestra \u00faltima cita?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Eduardo Flores",
+          "text": "Doctora, la verdad es que me he sentido muy cansado las \u00faltimas semanas. Es como si no tuviera energ\u00eda para nada, ni siquiera para las cosas b\u00e1sicas del trabajo."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Entiendo su preocupaci\u00f3n. \u00bfEste cansancio es diferente al que ha experimentado antes con su artritis reumatoide? \u00bfC\u00f3mo est\u00e1n sus articulaciones \u00faltimamente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Eduardo Flores",
+          "text": "Pues las articulaciones las siento un poco m\u00e1s r\u00edgidas, especialmente en las ma\u00f1anas. Pero lo que m\u00e1s me preocupa es esta fatiga. \u00bfSer\u00e1 que est\u00e1 empeorando mi enfermedad?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "La fatiga puede estar relacionada con la actividad de su artritis reumatoide. Veo que actualmente no est\u00e1 tomando medicamentos espec\u00edficos para la AR, solo un multivitam\u00ednico. \u00bfHubo alguna raz\u00f3n por la que suspendi\u00f3 el tratamiento previo?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Eduardo Flores",
+          "text": "Bueno, hace como seis meses dej\u00e9 los medicamentos porque me sent\u00eda mejor y... la verdad, doctora, tambi\u00e9n por el costo. Est\u00e1n muy caros y pens\u00e9 que ya no los necesitaba."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Eduardo, comprendo perfectamente su preocupaci\u00f3n por los costos, pero la artritis reumatoide requiere tratamiento continuo para controlar la inflamaci\u00f3n. Sin medicamentos, la enfermedad puede reactivarse y causar justamente estos s\u00edntomas."
+        },
+        {
+          "role": "patient",
+          "speaker": "Eduardo Flores",
+          "text": "\u00bfEntonces usted cree que esa es la causa del cansancio? \u00bfY qu\u00e9 tan malo es que haya dejado los medicamentos? \u00bfHabr\u00e9 da\u00f1ado mis articulaciones?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Es muy probable que la fatiga est\u00e9 relacionada con la reactivaci\u00f3n de su AR. Necesitamos hacer algunos estudios para evaluar el nivel de inflamaci\u00f3n actual. En cuanto al da\u00f1o, lo importante es retomar el control ahora mismo."
+        },
+        {
+          "role": "patient",
+          "speaker": "Eduardo Flores",
+          "text": "Doctora, pero si tengo que volver a tomar esos medicamentos tan caros... \u00bfno hay opciones m\u00e1s econ\u00f3micas? Mi seguro no cubre mucho."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Por supuesto que hay alternativas. Podemos empezar con metotrexato, que es mucho m\u00e1s accesible econ\u00f3micamente y muy efectivo. Tambi\u00e9n hay programas de asistencia para pacientes. Lo importante es no dejar la enfermedad sin control."
+        },
+        {
+          "role": "patient",
+          "speaker": "Eduardo Flores",
+          "text": "Eso me tranquiliza un poco. \u00bfY qu\u00e9 estudios necesito hacerme? \u00bfVan a ser muy costosos tambi\u00e9n?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Vamos a solicitar an\u00e1lisis b\u00e1sicos: biometr\u00eda hem\u00e1tica, velocidad de sedimentaci\u00f3n, prote\u00edna C reactiva y pruebas de funci\u00f3n hep\u00e1tica. Son estudios est\u00e1ndar y relativamente accesibles."
+        },
+        {
+          "role": "patient",
+          "speaker": "Eduardo Flores",
+          "text": "Est\u00e1 bien, doctora. \u00bfCu\u00e1ndo podr\u00e9 empezar el tratamiento? Es que esta fatiga ya me est\u00e1 afectando mucho en el trabajo."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Una vez que tengamos los resultados, aproximadamente en una semana, podremos iniciar el metotrexato. Mientras tanto, es importante que descanse adecuadamente y mantenga una alimentaci\u00f3n balanceada."
+        },
+        {
+          "role": "patient",
+          "speaker": "Eduardo Flores",
+          "text": "Perfecto, doctora. Muchas gracias por explicarme todo y por entender mi situaci\u00f3n econ\u00f3mica. Me siento m\u00e1s tranquilo sabiendo que hay opciones."
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente masculino de 46 a\u00f1os con artritis reumatoide diagnosticada hace 3 a\u00f1os, presenta reactivaci\u00f3n de la enfermedad manifestada por fatiga generalizada y rigidez matutina articular tras suspender tratamiento hace 6 meses por razones econ\u00f3micas. Signos vitales estables, sobrepeso con BMI 29.5. Probable brote de actividad inflamatoria de AR.",
+        "plan": "1. Solicitar estudios de laboratorio: biometr\u00eda hem\u00e1tica completa, velocidad de sedimentaci\u00f3n globular, prote\u00edna C reactiva, pruebas de funci\u00f3n hep\u00e1tica. 2. Iniciar metotrexato como terapia modificadora de la enfermedad una vez obtenidos resultados normales de funci\u00f3n hep\u00e1tica. 3. Proporcionar informaci\u00f3n sobre programas de asistencia para medicamentos. 4. Educaci\u00f3n sobre importancia del tratamiento continuo en artritis reumatoide.",
+        "follow_up": "Cita de seguimiento en una semana para revisi\u00f3n de resultados de laboratorio e inicio de tratamiento con metotrexato. Contactar antes si presenta empeoramiento de s\u00edntomas o nuevas manifestaciones. Programar seguimiento a las 4-6 semanas posterior al inicio del tratamiento para evaluar respuesta terap\u00e9utica y tolerancia."
+      },
+      "turn_count": 16
+    },
+    {
+      "conversation_id": "f94bb6b1-ae35-4e7c-9736-4ebbcfc1e05d",
+      "metadata": {
+        "patient_id": "E1D8DEED",
+        "patient_name": "Carlos Reyes",
+        "age": 72,
+        "gender": "Male",
+        "language": "Spanish",
+        "condition": "Depression",
+        "visit_type": "Sick visit",
+        "chief_complaint": "lost interest in things I used to enjoy",
+        "doctor": "Dra. Valentina Cruz",
+        "specialty": "Medicina Interna",
+        "vitals": {
+          "blood_pressure": "122/77 mmHg",
+          "heart_rate": "80 bpm",
+          "temperature": "98.4F",
+          "weight": "172 lbs",
+          "height": "6'0\"",
+          "bmi": 23.3
+        },
+        "current_medications": [
+          "Venlafaxine 75mg",
+          "Fluoxetine 20mg"
+        ],
+        "allergies": "Penicillin",
+        "generated_at": "2026-03-11T21:07:09.488171"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Buenos d\u00edas, Sr. Reyes. Por favor tome asiento. Veo que viene hoy porque ha perdido inter\u00e9s en las cosas que antes disfrutaba. \u00bfPuede contarme un poco m\u00e1s sobre c\u00f3mo se ha sentido \u00faltimamente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Carlos Reyes",
+          "text": "Buenos d\u00edas, doctora. S\u00ed, es que ya nada me parece importante. Antes me gustaba mucho trabajar en mi jard\u00edn, ver f\u00fatbol con mis nietos, pero ahora... no s\u00e9, todo me da igual. Mi esposa est\u00e1 muy preocupada."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Entiendo su preocupaci\u00f3n. \u00bfCu\u00e1nto tiempo lleva sinti\u00e9ndose as\u00ed? Y d\u00edgame, \u00bfc\u00f3mo ha estado durmiendo? \u00bfHa notado cambios en su apetito?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Carlos Reyes",
+          "text": "Como unos dos meses, doctora. Duermo muy mal, me despierto a las 3 o 4 de la ma\u00f1ana y ya no puedo volver a dormir. Y casi no tengo hambre, mi esposa me rega\u00f1a porque apenas toco la comida."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Veo que est\u00e1 tomando venlafaxina 75mg y fluoxetina 20mg. \u00bfHa estado tom\u00e1ndolos regularmente como se los recetaron? \u00bfHa notado alg\u00fan efecto secundario?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Carlos Reyes",
+          "text": "S\u00ed, los tomo todos los d\u00edas como me dijo el doctor anterior. A veces siento un poco de mareo, pero... doctora, \u00bfestos medicamentos realmente funcionan? Porque no me siento mejor para nada."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Su preocupaci\u00f3n es v\u00e1lida, Sr. Reyes. El problema es que est\u00e1 tomando dos antidepresivos similares juntos, lo que puede no ser lo m\u00e1s efectivo y puede causar efectos secundarios. \u00bfHa tenido pensamientos de hacerse da\u00f1o?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Carlos Reyes",
+          "text": "No, doctora, nunca pensar\u00eda en eso. Tengo a mi familia. Pero s\u00ed me siento muy triste y sin energ\u00eda. \u00bfQu\u00e9 me recomienda hacer? \u00bfVa a cambiar mis medicinas?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Me alegra saber que no tiene pensamientos de autolesi\u00f3n. S\u00ed, vamos a ajustar su medicaci\u00f3n. Voy a suspender gradualmente la fluoxetina y aumentar la venlafaxina. Tambi\u00e9n le recomiendo que considere terapia psicol\u00f3gica."
+        },
+        {
+          "role": "patient",
+          "speaker": "Carlos Reyes",
+          "text": "\u00bfTerapia? Doctora, \u00bfeso no es muy caro? Con la pensi\u00f3n que tengo... Y adem\u00e1s, \u00bfqu\u00e9 va a pensar la gente si saben que voy al psic\u00f3logo?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Entiendo sus preocupaciones econ\u00f3micas y sociales. Su seguro m\u00e9dico cubre sesiones de terapia, y cuidar su salud mental es tan importante como cuidar su coraz\u00f3n. No tiene nada de malo buscar ayuda profesional."
+        },
+        {
+          "role": "patient",
+          "speaker": "Carlos Reyes",
+          "text": "Bueno, si mi seguro lo cubre... \u00bfY cu\u00e1ndo voy a empezar a sentirme mejor con el nuevo medicamento, doctora? Es que mi esposa y yo queremos viajar a ver a nuestro hijo."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Los cambios en la medicaci\u00f3n pueden tardar de 4 a 6 semanas en mostrar efectos completos. Le dar\u00e9 una receta nueva y quiero verlo en 3 semanas para evaluar c\u00f3mo se siente. Si hay alguna urgencia, no dude en llamar."
+        },
+        {
+          "role": "patient",
+          "speaker": "Carlos Reyes",
+          "text": "Perfecto, doctora. Muchas gracias por explicarme todo tan bien. \u00bfHay algo m\u00e1s que pueda hacer en casa para sentirme mejor mientras tanto?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "S\u00ed, trate de mantener una rutina diaria, salga a caminar aunque sea 15 minutos, y no se a\u00edsle de su familia. El ejercicio suave y el contacto social ayudan mucho. Nos vemos en 3 semanas, Sr. Reyes."
+        },
+        {
+          "role": "patient",
+          "speaker": "Carlos Reyes",
+          "text": "Muy bien, doctora. Voy a seguir sus consejos. Que tenga buen d\u00eda y muchas gracias por todo."
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente masculino de 72 a\u00f1os con diagn\u00f3stico de depresi\u00f3n mayor hace 3 a\u00f1os, actualmente con empeoramiento de s\u00edntomas depresivos incluyendo anhedonia, insomnio terminal, hiporexia y estado de \u00e1nimo deprimido persistente por 2 meses. Tratamiento actual sub\u00f3ptimo con combinaci\u00f3n inadecuada de venlafaxina y fluoxetina. Sin ideaci\u00f3n suicida activa. Signos vitales estables.",
+        "plan": "1) Ajuste de medicaci\u00f3n: discontinuar gradualmente fluoxetina y aumentar venlafaxina a 150mg diarios 2) Referencia a terapia psicol\u00f3gica/psicoterapia 3) Educaci\u00f3n sobre importancia del ejercicio suave y mantenimiento de rutina diaria 4) Monitoreo de s\u00edntomas depresivos y efectos secundarios de medicamentos",
+        "follow_up": "Control en 3 semanas para evaluar respuesta al ajuste de medicaci\u00f3n y estado cl\u00ednico general. Instrucciones dadas para contactar antes si presenta empeoramiento de s\u00edntomas o pensamientos de autolesi\u00f3n."
+      },
+      "turn_count": 16
+    },
+    {
+      "conversation_id": "0e88b4a0-0356-437c-82e5-9aa2ddfba187",
+      "metadata": {
+        "patient_id": "21EB99C5",
+        "patient_name": "Carmen Morales",
+        "age": 20,
+        "gender": "Female",
+        "language": "Spanish",
+        "condition": "Gout",
+        "visit_type": "Follow-up visit",
+        "chief_complaint": "follow-up on recent labs",
+        "doctor": "Dra. Valentina Cruz",
+        "specialty": "Medicina Interna",
+        "vitals": {
+          "blood_pressure": "123/73 mmHg",
+          "heart_rate": "78 bpm",
+          "temperature": "98.5F",
+          "weight": "179 lbs",
+          "height": "5'7\"",
+          "bmi": 28.0
+        },
+        "current_medications": [
+          "None currently",
+          "Ibuprofen PRN"
+        ],
+        "allergies": "Latex",
+        "generated_at": "2026-03-11T21:07:10.717692"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Buenos d\u00edas Carmen, \u00bfc\u00f3mo se siente hoy? Veo que vino para revisar los resultados de sus laboratorios recientes."
+        },
+        {
+          "role": "patient",
+          "speaker": "Carmen Morales",
+          "text": "Hola doctora. Me siento bien, pero estoy un poco nerviosa por los resultados. \u00bfSalieron mal? Es que he tenido algunos dolores en el pie derecho otra vez."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Entiendo su preocupaci\u00f3n. Sus niveles de \u00e1cido \u00farico est\u00e1n en 8.2 mg/dL, lo cual est\u00e1 elevado. Lo normal ser\u00eda menos de 6. Esto explicar\u00eda por qu\u00e9 ha tenido molestias nuevamente."
+        },
+        {
+          "role": "patient",
+          "speaker": "Carmen Morales",
+          "text": "\u00bf8.2? \u00bfEso est\u00e1 muy alto? Es que \u00faltimamente he estado comiendo m\u00e1s carne porque estoy trabajando mucho y no tengo tiempo de cocinar bien."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "S\u00ed, est\u00e1 bastante elevado. La dieta alta en carnes rojas y mariscos puede aumentar el \u00e1cido \u00farico. Tambi\u00e9n veo que su peso ha aumentado un poco desde la \u00faltima visita. \u00bfHa tenido ataques de gota recientemente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Carmen Morales",
+          "text": "S\u00ed, hace como dos semanas tuve un dolor terrible en el dedo gordo del pie. Tom\u00e9 ibuprofeno y se me pas\u00f3 en unos d\u00edas, pero... doctora, \u00bfvoy a necesitar medicamentos? Es que no tengo seguro m\u00e9dico bueno y\u2014"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Entiendo su preocupaci\u00f3n econ\u00f3mica. Vamos a empezar con cambios en la dieta y ver opciones de medicamentos gen\u00e9ricos que son m\u00e1s econ\u00f3micos. \u00bfQu\u00e9 tal si primero hablamos de ajustar su alimentaci\u00f3n?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Carmen Morales",
+          "text": "S\u00ed, por favor. \u00bfQu\u00e9 no puedo comer? Es que trabajo en un restaurante y a veces como lo que sobra. \u00bfEl pollo tambi\u00e9n es malo?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "El pollo est\u00e1 bien, pero evite las carnes rojas, v\u00edsceras, mariscos y cerveza. Tome mucha agua, al menos 8 vasos al d\u00eda. Las cerezas y los productos l\u00e1cteos bajos en grasa pueden ayudar a reducir el \u00e1cido \u00farico."
+        },
+        {
+          "role": "patient",
+          "speaker": "Carmen Morales",
+          "text": "\u00bfY si hago esos cambios, se va a normalizar? Porque la verdad no quiero depender de pastillas toda mi vida. Soy muy joven para eso."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Es comprensible que prefiera evitar medicamentos. Sin embargo, con niveles tan altos, probablemente necesitar\u00e1 alopurinol para prevenirlos ataques. Es un medicamento muy seguro y econ\u00f3mico, cuesta unos $15 al mes."
+        },
+        {
+          "role": "patient",
+          "speaker": "Carmen Morales",
+          "text": "\u00bf$15 al mes? Eso no est\u00e1 tan mal. \u00bfY lo tendr\u00eda que tomar para siempre? \u00bfTiene efectos secundarios graves?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Generalmente es de por vida, pero es muy seguro. Los efectos secundarios son raros - principalmente sarpullido leve. Lo importante es prevenir da\u00f1o a sus ri\u00f1ones y articulaciones a largo plazo."
+        },
+        {
+          "role": "patient",
+          "speaker": "Carmen Morales",
+          "text": "\u00bfDa\u00f1o a los ri\u00f1ones? No sab\u00eda que la gota pod\u00eda hacer eso. Est\u00e1 bien, doctora, vamos a intentar con el medicamento y la dieta."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Excelente decisi\u00f3n, Carmen. Le voy a dar la receta para alopurinol 100mg diario. Tambi\u00e9n quiero verla en 6 semanas para repetir laboratorios y ver c\u00f3mo va con los cambios. \u00bfLe parece bien?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Carmen Morales",
+          "text": "Perfecto, doctora. Muchas gracias por explicarme todo tan bien y por buscar opciones econ\u00f3micas. \u00bfPuedo seguir tomando ibuprofeno si me da dolor?"
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente femenina de 20 a\u00f1os con gota diagnosticada hace 9 a\u00f1os, presenta en seguimiento por laboratorios recientes que muestran \u00e1cido \u00farico elevado en 8.2 mg/dL (normal <6). Refiere episodio reciente de artritis gotosa en primer dedo del pie derecho hace 2 semanas, tratado sintom\u00e1ticamente con ibuprofeno. Factores contribuyentes incluyen dieta alta en carnes rojas por cambios en h\u00e1bitos alimentarios relacionados con carga laboral y ligero aumento de peso (BMI 28.0). Sin medicaci\u00f3n preventiva actual.",
+        "plan": "Iniciar alopurinol 100mg v\u00eda oral diariamente para control de hiperuricemia. Educaci\u00f3n nutricional enfatizando reducci\u00f3n de carnes rojas, v\u00edsceras, mariscos y alcohol; aumento de ingesta h\u00eddrica a 8 vasos diarios, incorporaci\u00f3n de cerezas y l\u00e1cteos bajos en grasa. Continuar ibuprofeno seg\u00fan necesidad para episodios agudos. Control de peso recomendado.",
+        "follow_up": "Cita de seguimiento programada en 6 semanas para evaluaci\u00f3n cl\u00ednica y repetici\u00f3n de laboratorios incluyendo \u00e1cido \u00farico s\u00e9rico para monitorear respuesta al tratamiento. Evaluaci\u00f3n de adherencia a modificaciones diet\u00e9ticas y tolerancia al alopurinol."
+      },
+      "turn_count": 16
+    }
+  ]
+}
