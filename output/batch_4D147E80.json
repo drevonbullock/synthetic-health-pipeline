@@ -1,0 +1,1783 @@
+{
+  "batch_id": "4D147E80",
+  "generated_at": "2026-03-12T08:47:28.240022",
+  "total_conversations": 15,
+  "batch_spec": {
+    "client_name": "",
+    "organization": "",
+    "use_case": "AI Model Training",
+    "turn_length_label": "Standard (12\u201316 turns)",
+    "turn_range": "12\u201316",
+    "age_min": 18,
+    "age_max": 80,
+    "gender_mix": "Mixed",
+    "special_instructions": ""
+  },
+  "conversations": [
+    {
+      "conversation_id": "cdd67f51-b152-40bf-82e9-b6c12815f140",
+      "metadata": {
+        "patient_id": "6CF52FE2",
+        "patient_name": "Paula Garc\u00eda",
+        "age": 70,
+        "gender": "Female",
+        "language": "Spanish",
+        "condition": "COPD",
+        "visit_type": "New patient intake",
+        "chief_complaint": "can't walk without getting winded",
+        "doctor": "Dra. Valentina Cruz",
+        "specialty": "Medicina Interna",
+        "vitals": {
+          "blood_pressure": "124/69 mmHg",
+          "heart_rate": "75 bpm",
+          "temperature": "98.5F",
+          "weight": "195 lbs",
+          "height": "5'10\"",
+          "bmi": 28.0
+        },
+        "current_medications": [
+          "Ibuprofen PRN",
+          "None currently"
+        ],
+        "allergies": "Aspirin",
+        "generated_at": "2026-03-12T08:45:30.361676"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Buenos d\u00edas, Se\u00f1ora Garc\u00eda. Soy la Doctora Cruz. Es un gusto conocerla. Veo que viene hoy porque tiene dificultad para respirar al caminar. \u00bfMe puede contar m\u00e1s sobre lo que est\u00e1 experimentando?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Garc\u00eda",
+          "text": "Doctora, buenos d\u00edas. S\u00ed, es que ya no puedo ni caminar a la esquina sin que me falte el aire completamente. Antes pod\u00eda ir al mercado caminando, pero ahora tengo que parar cada poquito. Me da mucho miedo."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Entiendo su preocupaci\u00f3n. Veo en su expediente que le diagnosticaron EPOC hace 9 a\u00f1os. \u00bfHa estado tomando alg\u00fan medicamento para esto? \u00bfY sigue fumando actualmente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Garc\u00eda",
+          "text": "No doctora, no tomo nada para eso. El doctor anterior me dijo que ten\u00eda esa enfermedad pero nunca me dio medicinas. Solo tomo ibuprofeno cuando me duele algo. Y s\u00ed, todav\u00eda fumo... como una cajetilla al d\u00eda. S\u00e9 que est\u00e1 mal pero..."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "No se preocupe, estamos aqu\u00ed para ayudarla. \u00bfTiene tos frecuente o produce flemas? \u00bfHa notado si los s\u00edntomas han empeorado \u00faltimamente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Garc\u00eda",
+          "text": "S\u00ed doctora, toso mucho, especialmente en las ma\u00f1anas, y saco mucha flema amarillenta. En los \u00faltimos meses siento que todo ha empeorado. \u00bfEsto va a costar mucho dinero? Es que no tengo tanto..."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Vamos a trabajar con su seguro y buscar opciones que sean accesibles para usted. Necesito auscultar sus pulmones y revisar sus signos vitales. Sus n\u00fameros se ven bastante estables hoy."
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Garc\u00eda",
+          "text": "Est\u00e1 bien doctora. \u00bfPero esto se puede curar? Tengo nietos peque\u00f1os y quiero poder jugar con ellos otra vez."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "La EPOC no se cura, pero definitivamente se puede controlar muy bien con el tratamiento adecuado. Voy a recetarle un inhalador que la ayudar\u00e1 mucho con la respiraci\u00f3n. Lo m\u00e1s importante es que deje de fumar."
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Garc\u00eda",
+          "text": "\u00bfUn inhalador? \u00bfC\u00f3mo funciona eso? Y lo del cigarro... doctora, he intentado dejarlo tantas veces. Es muy dif\u00edcil."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "El inhalador contiene medicamentos que abren sus v\u00edas respiratorias y reducen la inflamaci\u00f3n. Le voy a ense\u00f1ar c\u00f3mo usarlo correctamente. Para dejar de fumar, tenemos programas de apoyo y medicamentos que pueden ayudarla."
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Garc\u00eda",
+          "text": "Eso suena bien doctora. \u00bfY cu\u00e1ndo voy a empezar a sentirme mejor? \u00bfNecesito hacer algo m\u00e1s?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Deber\u00eda empezar a notar mejor\u00eda en unos d\u00edas con el inhalador. Tambi\u00e9n voy a referirla a rehabilitaci\u00f3n pulmonar - son ejercicios especiales que fortalecer\u00e1n sus pulmones. \u00bfTiene alguna alergia a medicamentos?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Garc\u00eda",
+          "text": "S\u00ed doctora, soy al\u00e9rgica a la aspirina. Me da sarpullido. \u00bfLa rehabilitaci\u00f3n esa tambi\u00e9n va a costar mucho?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Perfecto, ya tengo esa informaci\u00f3n. Su seguro deber\u00eda cubrir la rehabilitaci\u00f3n pulmonar. Voy a programarle una cita de seguimiento en 4 semanas para ver c\u00f3mo est\u00e1 respondiendo al tratamiento."
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Garc\u00eda",
+          "text": "Much\u00edsimas gracias doctora. Me siento m\u00e1s tranquila ahora. \u00bfMe puede dar por escrito lo del inhalador para que no se me olvide c\u00f3mo usarlo?"
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente de 70 a\u00f1os con EPOC diagnosticada hace 9 a\u00f1os, actualmente sin tratamiento. Presenta disnea de esfuerzo progresiva, tos productiva matutina con esputo amarillento, y limitaci\u00f3n funcional significativa. Contin\u00faa fumando una cajetilla diaria. Signos vitales estables. Requiere inicio de broncodilatadores y programa de cesaci\u00f3n tab\u00e1quica urgente.",
+        "plan": "Iniciar inhalador broncodilatador de acci\u00f3n prolongada con instrucciones detalladas de uso. Referir a programa de rehabilitaci\u00f3n pulmonar. Referir a programa de cesaci\u00f3n tab\u00e1quica con apoyo farmacol\u00f3gico. Educaci\u00f3n sobre EPOC y signos de alarma. Evitar aspirina por alergia conocida.",
+        "follow_up": "Cita de seguimiento en 4 semanas para evaluar respuesta al tratamiento broncodilatador y progreso en cesaci\u00f3n tab\u00e1quica. Monitorear mejor\u00eda de s\u00edntomas respiratorios y tolerancia al ejercicio. Revisar t\u00e9cnica de inhalador y adherencia al tratamiento."
+      },
+      "turn_count": 16,
+      "quality_score": "pass",
+      "quality_notes": []
+    },
+    {
+      "conversation_id": "a930b442-8648-48c5-b409-7bf11432ba7e",
+      "metadata": {
+        "patient_id": "9282B42A",
+        "patient_name": "Gabriela Reyes",
+        "age": 74,
+        "gender": "Female",
+        "language": "Spanish",
+        "condition": "Lupus",
+        "visit_type": "Sick visit",
+        "chief_complaint": "general fatigue",
+        "doctor": "Dra. Valentina Cruz",
+        "specialty": "Medicina Interna",
+        "vitals": {
+          "blood_pressure": "126/77 mmHg",
+          "heart_rate": "74 bpm",
+          "temperature": "98.1F",
+          "weight": "198 lbs",
+          "height": "5'5\"",
+          "bmi": 32.9
+        },
+        "current_medications": [
+          "Ibuprofen PRN",
+          "None currently"
+        ],
+        "allergies": "Penicillin",
+        "generated_at": "2026-03-12T08:45:33.157732"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Buenos d\u00edas, Se\u00f1ora Reyes. Me da mucho gusto verla. \u00bfC\u00f3mo se ha sentido desde su \u00faltima visita? Veo en sus notas que viene hoy porque se siente muy cansada."
+        },
+        {
+          "role": "patient",
+          "speaker": "Gabriela Reyes",
+          "text": "Doctora, s\u00ed, me siento muy cansada \u00faltimamente. Es como si no tuviera fuerzas para nada. Hasta para levantarme de la cama me cuesta trabajo."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Entiendo su preocupaci\u00f3n. \u00bfDesde cu\u00e1ndo ha notado este cansancio? \u00bfHa sido gradual o de repente? Y d\u00edgame, \u00bfha tenido otros s\u00edntomas como dolor en las articulaciones o erupciones en la piel?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Gabriela Reyes",
+          "text": "Pues ya tiene como tres semanas que empec\u00e9 a sentirme as\u00ed. Al principio pens\u00e9 que era normal, pero cada d\u00eda me siento peor. S\u00ed me duelen las manos por las ma\u00f1anas, pero no he visto manchas raras."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Ya veo. Con su historial de lupus, es importante que revisemos si est\u00e1 teniendo un brote. \u00bfHa estado tomando alg\u00fan medicamento regularmente? Veo que solo tiene anotado ibuprofeno cuando lo necesita."
+        },
+        {
+          "role": "patient",
+          "speaker": "Gabriela Reyes",
+          "text": "La verdad, doctora, es que dej\u00e9 de tomar las pastillas que me hab\u00eda recetado hace unos meses porque... bueno, est\u00e1n muy caras y pens\u00e9 que ya me sent\u00eda mejor. \u00bfCree que eso tenga que ver?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Se\u00f1ora Reyes, entiendo perfectamente la preocupaci\u00f3n por los costos, pero suspender el tratamiento para el lupus puede causar exactamente lo que est\u00e1 experimentando. El lupus es una condici\u00f3n que necesita manejo continuo."
+        },
+        {
+          "role": "patient",
+          "speaker": "Gabriela Reyes",
+          "text": "Ay, doctora, yo sab\u00eda que hab\u00eda hecho mal, pero es que con la pensi\u00f3n no me alcanza para todo. \u00bfQu\u00e9 tan grave puede ser esto? \u00bfMe voy a poner peor?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "No se preocupe demasiado. Lo bueno es que vino a verme a tiempo. Vamos a ordenar unos an\u00e1lisis de sangre para ver c\u00f3mo est\u00e1n sus niveles de inflamaci\u00f3n y la funci\u00f3n de sus ri\u00f1ones. Tambi\u00e9n hablaremos de opciones m\u00e1s econ\u00f3micas para sus medicamentos."
+        },
+        {
+          "role": "patient",
+          "speaker": "Gabriela Reyes",
+          "text": "\u00bfLos an\u00e1lisis tambi\u00e9n van a estar caros? Es que ya con esta consulta... Y oiga doctora, \u00bfestos an\u00e1lisis van a doler mucho?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Los an\u00e1lisis son solo una peque\u00f1a muestra de sangre del brazo, como una vacuna. Sobre el costo, mi asistente le puede ayudar con informaci\u00f3n sobre programas de asistencia. Es muy importante que los hagamos."
+        },
+        {
+          "role": "patient",
+          "speaker": "Gabriela Reyes",
+          "text": "Est\u00e1 bien, doctora. \u00bfY mientras tanto qu\u00e9 puedo hacer en mi casa? Porque de verdad me siento muy d\u00e9bil y mi familia est\u00e1 preocupada por m\u00ed."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Gabriela Reyes",
+          "text": "Por ahora, descanse lo suficiente, tome mucha agua y trate de caminar un poquito cada d\u00eda si se siente con \u00e1nimo. Evite estar mucho tiempo al sol. Los resultados estar\u00e1n listos en dos d\u00edas y la ver\u00e9 la pr\u00f3xima semana."
+        },
+        {
+          "role": "patient",
+          "speaker": "Gabriela Reyes",
+          "text": "Muchas gracias, doctora. Una pregunta m\u00e1s - \u00bfpuedo seguir tomando el ibuprofeno cuando me duelen mucho las articulaciones?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Puede tomarlo ocasionalmente, pero no todos los d\u00edas porque puede afectar sus ri\u00f1ones. Le voy a recetar algo m\u00e1s seguro para el dolor mientras esperamos los resultados. \u00bfAlguna otra pregunta?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Gabriela Reyes",
+          "text": "No doctora, creo que ya entend\u00ed todo. Gracias por explicarme tan bien y por ayudarme con lo de los costos. La veo la pr\u00f3xima semana entonces."
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente femenina de 74 a\u00f1os con lupus diagnosticado hace 6 a\u00f1os presenta fatiga generalizada de 3 semanas de evoluci\u00f3n y artralgia matutina en manos. Refiere haber suspendido tratamiento de mantenimiento para lupus por motivos econ\u00f3micos. Signos vitales estables. Se sospecha posible brote l\u00fapico secundario a discontinuaci\u00f3n de terapia inmunosupresora.",
+        "plan": "Ordenar laboratorios incluyendo hemograma completo, velocidad de sedimentaci\u00f3n globular, prote\u00edna C reactiva, anticuerpos antinucleares, complemento C3/C4, y funci\u00f3n renal b\u00e1sica. Iniciar analg\u00e9sico m\u00e1s seguro que ibuprofeno. Evaluar opciones de medicamentos de bajo costo y programas de asistencia para reiniciar tratamiento inmunosupresor seg\u00fan resultados de laboratorio.",
+        "follow_up": "Cita de seguimiento en una semana para revisar resultados de laboratorios y ajustar plan de tratamiento. Educaci\u00f3n sobre importancia de adherencia al tratamiento del lupus. Coordinaci\u00f3n con trabajador social para asistencia con costos de medicamentos."
+      },
+      "turn_count": 16,
+      "quality_score": "pass",
+      "quality_notes": []
+    },
+    {
+      "conversation_id": "54a85caa-9e88-4740-8703-8b07b4b0182c",
+      "metadata": {
+        "patient_id": "21D44F64",
+        "patient_name": "Javier Hern\u00e1ndez",
+        "age": 52,
+        "gender": "Male",
+        "language": "Spanish",
+        "condition": "Hypertension",
+        "visit_type": "Pre-operative evaluation",
+        "chief_complaint": "chest tightness",
+        "doctor": "Dra. Sof\u00eda Mendoza",
+        "specialty": "Medicina Interna",
+        "vitals": {
+          "blood_pressure": "152/92 mmHg",
+          "heart_rate": "78 bpm",
+          "temperature": "98.1F",
+          "weight": "170 lbs",
+          "height": "5'5\"",
+          "bmi": 28.3
+        },
+        "current_medications": [
+          "Lisinopril 10mg",
+          "Losartan 50mg"
+        ],
+        "allergies": "Aspirin",
+        "generated_at": "2026-03-12T08:45:34.012730"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Buenos d\u00edas, se\u00f1or Hern\u00e1ndez. Soy la Dra. Mendoza. Entiendo que viene para una evaluaci\u00f3n preoperatoria y ha estado sintiendo opresi\u00f3n en el pecho. \u00bfPuede contarme m\u00e1s sobre estos s\u00edntomas?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Javier Hern\u00e1ndez",
+          "text": "Buenos d\u00edas, doctora. S\u00ed, desde hace unas dos semanas he sentido como una presi\u00f3n aqu\u00ed en el pecho, especialmente cuando subo escaleras o camino r\u00e1pido. Me preocupa porque me van a operar la pr\u00f3xima semana de la ves\u00edcula."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Entiendo su preocupaci\u00f3n. \u00bfEsta opresi\u00f3n viene acompa\u00f1ada de dolor que se extienda al brazo, cuello o mand\u00edbula? \u00bfHa sentido falta de aire o n\u00e1useas?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Javier Hern\u00e1ndez",
+          "text": "A veces s\u00ed me falta un poco el aire, pero no he tenido dolor que se extienda. \u00bfCree que esto puede ser del coraz\u00f3n? Porque yo tomo medicinas para la presi\u00f3n alta desde hace a\u00f1os."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Veo que est\u00e1 tomando Lisinopril y Losartan para su hipertensi\u00f3n. Su presi\u00f3n hoy est\u00e1 en 152 sobre 92, lo cual est\u00e1 elevada. \u00bfHa estado tomando sus medicamentos regularmente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Javier Hern\u00e1ndez",
+          "text": "S\u00ed, doctora, todos los d\u00edas. Bueno, a veces se me olvida el fin de semana, pero casi siempre me los tomo. \u00bfEsto significa que no me pueden operar? Porque ya ped\u00ed los d\u00edas libres en el trabajo y..."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Tranquilo, se\u00f1or Hern\u00e1ndez. Primero necesitamos evaluar bien su coraz\u00f3n antes de la cirug\u00eda. Voy a ordenar un electrocardiograma y posiblemente una prueba de esfuerzo. \u00bfHa tenido estos s\u00edntomas de pecho en reposo o solo con actividad?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Javier Hern\u00e1ndez",
+          "text": "Principalmente cuando hago esfuerzo, doctora. En reposo casi no me pasa. \u00bfCu\u00e1nto van a costar esos estudios? Porque mi seguro no cubre todo y ya gast\u00e9 bastante con los estudios para la ves\u00edcula."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Entiendo su preocupaci\u00f3n econ\u00f3mica. El electrocardiograma lo hacemos aqu\u00ed mismo y es relativamente econ\u00f3mico. La prueba de esfuerzo puede costar m\u00e1s, pero es necesaria para su seguridad. \u00bfHa tenido antecedentes familiares de problemas card\u00edacos?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Javier Hern\u00e1ndez",
+          "text": "Mi pap\u00e1 tuvo un infarto a los 60 a\u00f1os, y mi hermano mayor tiene problemas del coraz\u00f3n tambi\u00e9n. Eso me tiene muy nervioso, doctora. \u00bfUsted cree que voy a estar bien?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Con esos antecedentes familiares es importante que evaluemos todo cuidadosamente. Tambi\u00e9n necesitamos ajustar mejor su presi\u00f3n arterial. Voy a cambiarle la dosis de sus medicamentos y agregar algo m\u00e1s si es necesario."
+        },
+        {
+          "role": "patient",
+          "speaker": "Javier Hern\u00e1ndez",
+          "text": "Est\u00e1 bien, doctora. \u00bfPero s\u00ed me van a poder operar de la ves\u00edcula? Porque tengo muchas molestias y el cirujano me dijo que era urgente por las piedras que tengo."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Una vez que tengamos los resultados de los estudios del coraz\u00f3n y controlemos mejor su presi\u00f3n, podremos determinar si es seguro proceder con la cirug\u00eda. Por ahora, evite esfuerzos intensos y tome sus medicamentos sin falta."
+        },
+        {
+          "role": "patient",
+          "speaker": "Javier Hern\u00e1ndez",
+          "text": "De acuerdo, doctora. \u00bfCu\u00e1ndo tendr\u00eda los resultados? Y mientras tanto, \u00bfpuedo seguir trabajando normal? Trabajo en construcci\u00f3n, pero m\u00e1s que nada supervisando."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Los resultados los tendr\u00edamos en 2-3 d\u00edas. Puede trabajar, pero evite cargar cosas pesadas o subir muchas escaleras. Si siente la opresi\u00f3n en el pecho, pare inmediatamente y descanse. Si empeora o tiene dolor intenso, vaya a emergencias."
+        },
+        {
+          "role": "patient",
+          "speaker": "Javier Hern\u00e1ndez",
+          "text": "Entendido, doctora. Muchas gracias por explicarme todo. \u00bfCu\u00e1ndo debo regresar para revisar los resultados?"
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente masculino de 52 a\u00f1os con hipertensi\u00f3n no controlada (PA 152/92) y opresi\u00f3n tor\u00e1cica de esfuerzo de 2 semanas de evoluci\u00f3n. Presenta factores de riesgo cardiovascular incluyendo antecedentes familiares de cardiopat\u00eda isqu\u00e9mica, sobrepeso (IMC 28.3) e hipertensi\u00f3n arterial. S\u00edntomas sugieren posible angina de esfuerzo. Requiere evaluaci\u00f3n cardiol\u00f3gica antes de cirug\u00eda de ves\u00edcula biliar programada.",
+        "plan": "1. Electrocardiograma inmediato, 2. Prueba de esfuerzo programada, 3. Ajuste de medicaci\u00f3n antihipertensiva - aumentar dosis actual y considerar tercer agente, 4. Restricci\u00f3n de actividad f\u00edsica intensa, 5. Laboratorios de perfil lip\u00eddico y glucemia, 6. Evaluaci\u00f3n de clearance preoperatorio pendiente de resultados cardiol\u00f3gicos",
+        "follow_up": "Cita de seguimiento en 3-5 d\u00edas para revisar resultados de estudios cardiol\u00f3gicos y determinar aptitud para cirug\u00eda. Instrucciones de precauci\u00f3n dadas sobre s\u00edntomas de alarma. Enfatizada la importancia del cumplimiento estricto del tratamiento antihipertensivo."
+      },
+      "turn_count": 16,
+      "quality_score": "pass",
+      "quality_notes": []
+    },
+    {
+      "conversation_id": "593b7ab2-cc1a-46fd-a080-5279f366f214",
+      "metadata": {
+        "patient_id": "937318EE",
+        "patient_name": "Alejandro Rivera",
+        "age": 61,
+        "gender": "Male",
+        "language": "Spanish",
+        "condition": "Type 2 Diabetes",
+        "visit_type": "New patient intake",
+        "chief_complaint": "feeling fatigued and thirsty",
+        "doctor": "Dr. Alejandro Reyes",
+        "specialty": "Medicina Familiar",
+        "vitals": {
+          "blood_pressure": "148/89 mmHg",
+          "heart_rate": "78 bpm",
+          "temperature": "98.6F",
+          "weight": "190 lbs",
+          "height": "5'6\"",
+          "bmi": 30.7
+        },
+        "current_medications": [
+          "Jardiance 10mg",
+          "Metformin 1000mg"
+        ],
+        "allergies": "Latex",
+        "generated_at": "2026-03-12T08:45:56.315878"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Buenos d\u00edas, se\u00f1or Rivera. Soy el Dr. Reyes. Veo que es su primera consulta aqu\u00ed. \u00bfC\u00f3mo se siente hoy y qu\u00e9 lo trae por ac\u00e1?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Alejandro Rivera",
+          "text": "Buenos d\u00edas, doctor. Me siento muy cansado \u00faltimamente y tengo mucha sed todo el tiempo. Me preocupa porque tengo diabetes y no s\u00e9 si esto es normal."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Entiendo su preocupaci\u00f3n. La fatiga y la sed excesiva pueden estar relacionadas con los niveles de az\u00facar. \u00bfCu\u00e1ndo fue diagnosticado con diabetes y qu\u00e9 medicamentos est\u00e1 tomando actualmente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Alejandro Rivera",
+          "text": "Me diagnosticaron hace como tres a\u00f1os. Tomo Jardiance de 10 miligramos y Metformina de 1000. Pero doctor, \u00bfesto significa que mi diabetes est\u00e1 empeorando?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "No necesariamente. Primero necesitamos revisar sus niveles actuales. \u00bfHa estado tomando sus medicamentos regularmente y siguiendo alguna dieta especial?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Alejandro Rivera",
+          "text": "S\u00ed, trato de tomar las pastillas todos los d\u00edas, aunque a veces se me olvida una que otra vez. En cuanto a la dieta... bueno, he estado comiendo un poco m\u00e1s dulces \u00faltimamente."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Veo. Sus signos vitales muestran que su presi\u00f3n est\u00e1 un poco alta tambi\u00e9n, 148 sobre 89. \u00bfHa tenido problemas de presi\u00f3n arterial antes?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Alejandro Rivera",
+          "text": "No, que yo sepa no. Doctor, \u00bfnecesito m\u00e1s medicinas? Porque ya estas me cuestan bastante y no s\u00e9 si podr\u00e9 pagar m\u00e1s."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Entiendo su preocupaci\u00f3n por los costos. Primero hagamos algunos an\u00e1lisis de sangre para ver c\u00f3mo est\u00e1n sus niveles de az\u00facar y funci\u00f3n renal. \u00bfCu\u00e1ndo fue su \u00faltimo laboratorio?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Alejandro Rivera",
+          "text": "Hace como seis meses, creo. Doctor, tambi\u00e9n he notado que orino mucho m\u00e1s de lo normal, especialmente en las noches. \u00bfEso tambi\u00e9n es por la diabetes?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "S\u00ed, la micci\u00f3n frecuente junto con la sed y fatiga son s\u00edntomas cl\u00e1sicos de az\u00facar alta. Vamos a solicitar una hemoglobina glicosilada y glucosa en ayunas para ma\u00f1ana."
+        },
+        {
+          "role": "patient",
+          "speaker": "Alejandro Rivera",
+          "text": "\u00bfY si los resultados salen mal? No quiero que me d\u00e9 algo m\u00e1s grave como... no s\u00e9, problemas del coraz\u00f3n o los ri\u00f1ones."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Es bueno que est\u00e9 atento a su salud. Con un buen control podemos prevenir complicaciones. Por ahora, es muy importante que tome sus medicamentos todos los d\u00edas sin falta y reduzca los az\u00facares."
+        },
+        {
+          "role": "patient",
+          "speaker": "Alejandro Rivera",
+          "text": "S\u00ed, doctor. Voy a ser m\u00e1s cuidadoso. \u00bfCu\u00e1ndo debo regresar para los resultados? Y por favor, si hay opciones m\u00e1s baratas para los medicamentos, me ayudar\u00eda mucho."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Regrese en una semana con los resultados. Hablar\u00e9 con la farmacia sobre opciones gen\u00e9ricas m\u00e1s econ\u00f3micas. Mientras tanto, camine 30 minutos diarios si puede y evite bebidas azucaradas completamente."
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente masculino de 61 a\u00f1os con diabetes mellitus tipo 2 de 3 a\u00f1os de evoluci\u00f3n, presenta s\u00edntomas de hiperglicemia incluyendo polidipsia, poliuria y fatiga. Hipertensi\u00f3n arterial estadio 1 (148/89 mmHg). Obesidad grado I (IMC 30.7). Posible mal control gluc\u00e9mico secundario a adherencia irregular al tratamiento y dieta inadecuada. Paciente refiere preocupaciones econ\u00f3micas sobre medicamentos.",
+        "plan": "1. Laboratorios: HbA1c, glucosa en ayunas, creatinina, perfil lip\u00eddico 2. Reforzar educaci\u00f3n sobre adherencia medicamentosa 3. Consulta nutricional para manejo diet\u00e9tico 4. Considerar medicamentos gen\u00e9ricos para reducir costos 5. Iniciar actividad f\u00edsica regular 6. Monitoreo de presi\u00f3n arterial en casa",
+        "follow_up": "Cita de seguimiento en 1 semana para revisi\u00f3n de resultados de laboratorio y ajuste de tratamiento seg\u00fan sea necesario. Evaluaci\u00f3n de necesidad de antihipertensivo si persisten cifras elevadas. Referencia a educador en diabetes si disponible."
+      },
+      "turn_count": 15,
+      "quality_score": "pass",
+      "quality_notes": []
+    },
+    {
+      "conversation_id": "20f5bb00-7570-4bed-b6d9-16ff7bdc7c39",
+      "metadata": {
+        "patient_id": "2602A537",
+        "patient_name": "Isabella Hern\u00e1ndez",
+        "age": 77,
+        "gender": "Female",
+        "language": "Spanish",
+        "condition": "Psoriasis",
+        "visit_type": "Urgent care visit",
+        "chief_complaint": "general fatigue",
+        "doctor": "Dra. Sof\u00eda Mendoza",
+        "specialty": "Medicina Interna",
+        "vitals": {
+          "blood_pressure": "123/76 mmHg",
+          "heart_rate": "76 bpm",
+          "temperature": "98.7F",
+          "weight": "169 lbs",
+          "height": "5'2\"",
+          "bmi": 30.9
+        },
+        "current_medications": [
+          "Ibuprofen PRN",
+          "Multivitamin daily"
+        ],
+        "allergies": "Aspirin",
+        "generated_at": "2026-03-12T08:46:02.705294"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Buenos d\u00edas, Sra. Hern\u00e1ndez. Soy la Dra. Mendoza. Veo que viene hoy por fatiga general. \u00bfPuede contarme m\u00e1s sobre c\u00f3mo se ha estado sintiendo?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Hern\u00e1ndez",
+          "text": "Ay, doctora, me siento muy cansada \u00faltimamente. Como por dos semanas ya. Me levanto cansada y durante el d\u00eda no tengo energ\u00eda para nada. Ni para cocinar ni para limpiar."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Entiendo. \u00bfHa tenido fiebre, dolor en alguna parte del cuerpo, o cambios en el apetito? Tambi\u00e9n veo en su historial que tiene psoriasis desde hace cuatro a\u00f1os."
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Hern\u00e1ndez",
+          "text": "No, no he tenido fiebre. Mi apetito est\u00e1 igual, pero s\u00ed he notado que mi psoriasis se ve peor \u00faltimamente. Las manchas en los codos y rodillas est\u00e1n m\u00e1s rojas y me pican m\u00e1s."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Veo. \u00bfHa estado usando alg\u00fan tratamiento para la psoriasis? Y d\u00edgame, \u00bfha tenido problemas para dormir o se siente triste o deprimida?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Hern\u00e1ndez",
+          "text": "No, no uso nada para la psoriasis. El dermat\u00f3logo me dijo que usara una crema pero era muy cara y... bueno, pens\u00e9 que se me quitar\u00eda sola. Para dormir, s\u00ed duermo pero me despierto cansada."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Comprendo su preocupaci\u00f3n por los costos. La psoriasis sin tratar puede empeorar y causar fatiga. Sus signos vitales est\u00e1n bien hoy. \u00bfHa perdido o ganado peso recientemente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Hern\u00e1ndez",
+          "text": "No, mi peso est\u00e1 igual. Doctora, \u00bfusted cree que la psoriasis me est\u00e1 causando el cansancio? Porque yo pensaba que solo era de la piel."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Exactamente, Sra. Hern\u00e1ndez. La psoriasis es una enfermedad inflamatoria que puede afectar todo el cuerpo, no solo la piel. La inflamaci\u00f3n cr\u00f3nica puede causar fatiga significativa."
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Hern\u00e1ndez",
+          "text": "\u00a1Ay, no sab\u00eda eso! Entonces s\u00ed necesito tratamiento. Pero doctora, \u00bfno hay algo m\u00e1s barato? Yo vivo con una pensi\u00f3n peque\u00f1a y..."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Entiendo perfectamente. Hay opciones m\u00e1s econ\u00f3micas. Voy a recetarle una crema con esteroides gen\u00e9rica y le dar\u00e9 informaci\u00f3n sobre programas de asistencia. Tambi\u00e9n necesito hacerle unos an\u00e1lisis de sangre."
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Hern\u00e1ndez",
+          "text": "\u00bfAn\u00e1lisis de sangre? \u00bfPara qu\u00e9? \u00bfCree que tengo algo m\u00e1s grave?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Es solo por precauci\u00f3n. Quiero revisar su hemograma y marcadores de inflamaci\u00f3n para asegurarme de que la fatiga sea solo por la psoriasis y no por anemia u otra condici\u00f3n."
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Hern\u00e1ndez",
+          "text": "Est\u00e1 bien, doctora. \u00bfY cu\u00e1ndo me va a empezar a hacer efecto la crema? Es que estoy muy cansada para hacer mis cosas."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Isabella Hern\u00e1ndez",
+          "text": "La crema deber\u00eda empezar a mejorar las lesiones en 1-2 semanas, y su energ\u00eda deber\u00eda mejorar gradualmente tambi\u00e9n. Es importante que la use dos veces al d\u00eda como le voy a indicar."
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Hern\u00e1ndez",
+          "text": "S\u00ed, doctora, lo voy a hacer. Gracias por explicarme que la psoriasis puede causar cansancio. Ahora entiendo mejor lo que me pasa."
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente femenina de 77 a\u00f1os con psoriasis no tratada desde hace 4 a\u00f1os presenta fatiga generalizada de 2 semanas de duraci\u00f3n. Examen f\u00edsico revela empeoramiento de lesiones psori\u00e1sicas en codos y rodillas con eritema e irritaci\u00f3n aumentados. Signos vitales estables. Probable fatiga secundaria a inflamaci\u00f3n sist\u00e9mica por psoriasis no controlada. Se descarta fiebre, p\u00e9rdida de peso, o s\u00edntomas sist\u00e9micos agudos.",
+        "plan": "1. Prescribir crema t\u00f3pica con esteroides gen\u00e9rica para psoriasis (aplicar dos veces al d\u00eda). 2. Solicitar an\u00e1lisis de sangre: hemograma completo, VSG, PCR para evaluar marcadores inflamatorios y descartar anemia. 3. Proporcionar informaci\u00f3n sobre programas de asistencia farmac\u00e9utica. 4. Educaci\u00f3n sobre psoriasis como enfermedad sist\u00e9mica inflamatoria. 5. Continuar con ibuprofeno seg\u00fan necesidad para s\u00edntomas.",
+        "follow_up": "Cita de seguimiento en 2-3 semanas para evaluar respuesta al tratamiento t\u00f3pico y revisar resultados de laboratorio. Si no hay mejor\u00eda significativa de fatiga o lesiones cut\u00e1neas, considerar referencia a dermatolog\u00eda para evaluaci\u00f3n de terapias sist\u00e9micas. Instrucciones de regresar antes si desarrolla fiebre, empeoramiento significativo de s\u00edntomas, o nuevos s\u00edntomas sist\u00e9micos."
+      },
+      "turn_count": 16,
+      "quality_score": "pass",
+      "quality_notes": []
+    },
+    {
+      "conversation_id": "7c4b900b-20bc-45f5-bb0f-2624f8ae42a6",
+      "metadata": {
+        "patient_id": "B39F7413",
+        "patient_name": "Jos\u00e9 L\u00f3pez",
+        "age": 22,
+        "gender": "Male",
+        "language": "Spanish",
+        "condition": "COPD",
+        "visit_type": "Pre-operative evaluation",
+        "chief_complaint": "recent flare-up",
+        "doctor": "Dra. Carmen Vargas",
+        "specialty": "Medicina Interna",
+        "vitals": {
+          "blood_pressure": "129/73 mmHg",
+          "heart_rate": "66 bpm",
+          "temperature": "98.3F",
+          "weight": "185 lbs",
+          "height": "5'6\"",
+          "bmi": 29.9
+        },
+        "current_medications": [
+          "Ibuprofen PRN",
+          "Multivitamin daily"
+        ],
+        "allergies": "Sulfa drugs",
+        "generated_at": "2026-03-12T08:46:05.758391"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "Buenos d\u00edas, Jos\u00e9. Soy la Dra. Vargas. Veo que est\u00e1 aqu\u00ed para una evaluaci\u00f3n preoperatoria y menciona que ha tenido un empeoramiento reciente de su EPOC. \u00bfPuede contarme qu\u00e9 s\u00edntomas ha estado experimentando?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Jos\u00e9 L\u00f3pez",
+          "text": "Buenos d\u00edas, doctora. S\u00ed, he estado muy preocupado. Desde hace como dos semanas me falta m\u00e1s el aire, especialmente cuando subo escaleras o camino r\u00e1pido. Y he estado tosiendo m\u00e1s, con flemas amarillentas."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "Entiendo su preocupaci\u00f3n. \u00bfHa tenido fiebre o escalofr\u00edos? \u00bfY est\u00e1 tomando alg\u00fan medicamento para la EPOC adem\u00e1s del ibuprofeno que veo en su expediente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Jos\u00e9 L\u00f3pez",
+          "text": "No, no he tenido fiebre. Pero doctora, es que... bueno, no he podido comprar mis inhaladores desde hace unos meses. Est\u00e1n muy caros y\u2014"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "No se preocupe, Jos\u00e9. Es importante que me diga estas cosas. Sin los broncodilatadores, es normal que sus s\u00edntomas empeoren. \u00bfPara qu\u00e9 cirug\u00eda necesita la evaluaci\u00f3n preoperatoria?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Jos\u00e9 L\u00f3pez",
+          "text": "Es para una operaci\u00f3n de la ves\u00edcula. El cirujano me dijo que necesitaba que me revisaran los pulmones primero. \u00bfCree que no me van a poder operar por esto?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "Vamos paso a paso. Primero necesito examinarlo y posiblemente ordenar algunas pruebas. Sus signos vitales se ven bien hoy. Perm\u00edtame escuchar sus pulmones."
+        },
+        {
+          "role": "patient",
+          "speaker": "Jos\u00e9 L\u00f3pez",
+          "text": "Est\u00e1 bien. Doctora, \u00bfqu\u00e9 tan grave est\u00e1 mi situaci\u00f3n? Es que tengo mucho miedo de que algo malo me pase durante la cirug\u00eda."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "Escucho algunos sibilancias y roncus, pero nada alarmante. Jos\u00e9, es comprensible su preocupaci\u00f3n, pero con el tratamiento adecuado podemos optimizar su condici\u00f3n pulmonar antes de la cirug\u00eda."
+        },
+        {
+          "role": "patient",
+          "speaker": "Jos\u00e9 L\u00f3pez",
+          "text": "\u00bfQu\u00e9 tipo de tratamiento? \u00bfVa a ser muy caro? Es que trabajo en construcci\u00f3n y no tengo mucho dinero para medicamentos caros."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "Entiendo perfectamente. Vamos a buscar opciones accesibles. Necesita un broncodilatador y posiblemente un corticoesteroide inhalado. Tambi\u00e9n voy a ordenar una espirometr\u00eda y una radiograf\u00eda de t\u00f3rax."
+        },
+        {
+          "role": "patient",
+          "speaker": "Jos\u00e9 L\u00f3pez",
+          "text": "\u00bfLa espirometr\u00eda duele? \u00bfY cu\u00e1ndo podr\u00eda hacerme la cirug\u00eda si todo sale bien?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "La espirometr\u00eda no duele nada, solo tiene que soplar en un tubo. Una vez que tengamos los resultados y su EPOC est\u00e9 estabilizada, probablemente en unas 4-6 semanas, podr\u00e1 proceder con la cirug\u00eda."
+        },
+        {
+          "role": "patient",
+          "speaker": "Jos\u00e9 L\u00f3pez",
+          "text": "Perfecto, doctora. \u00bfHay algo m\u00e1s que pueda hacer en casa para mejorar? \u00bfAlg\u00fan ejercicio o algo as\u00ed?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "S\u00ed, definitivamente. Evite el humo de cigarro, haga ejercicios de respiraci\u00f3n suaves, y camine regularmente sin forzarse. Le voy a dar una hoja informativa. \u00bfAlguna pregunta m\u00e1s?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Jos\u00e9 L\u00f3pez",
+          "text": "No, creo que ya entend\u00ed todo. Muchas gracias por explicarme tan bien, doctora. Me siento m\u00e1s tranquilo ahora."
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente masculino de 22 a\u00f1os con EPOC establecida desde hace 6 a\u00f1os, presentando exacerbaci\u00f3n leve a moderada caracterizada por disnea de esfuerzo incrementada y tos productiva con esputo amarillento. Examen f\u00edsico revela sibilancias y roncus bilaterales. No ha estado tomando medicaci\u00f3n para EPOC por razones econ\u00f3micas. Requiere evaluaci\u00f3n preoperatoria para colecistectom\u00eda.",
+        "plan": "1. Iniciar broncodilatador de acci\u00f3n corta (salbutamol) y considerar corticoesteroide inhalado 2. Ordenar espirometr\u00eda y radiograf\u00eda de t\u00f3rax 3. Educaci\u00f3n sobre t\u00e9cnica de inhalaci\u00f3n y manejo de EPOC 4. Evaluar programas de asistencia farmac\u00e9utica para medicamentos 5. Optimizaci\u00f3n pulmonar preoperatoria durante 4-6 semanas",
+        "follow_up": "Cita de seguimiento en 2 semanas para revisar resultados de pruebas pulmonares y respuesta al tratamiento. Una vez estabilizada la EPOC, enviar autorizaci\u00f3n m\u00e9dica para cirug\u00eda de ves\u00edcula biliar. Instruir al paciente sobre signos de alarma que requieran atenci\u00f3n m\u00e9dica inmediata."
+      },
+      "turn_count": 16,
+      "quality_score": "pass",
+      "quality_notes": []
+    },
+    {
+      "conversation_id": "61528bd7-a436-4a32-9643-e687d8ec2bec",
+      "metadata": {
+        "patient_id": "4081CA50",
+        "patient_name": "Laura S\u00e1nchez",
+        "age": 58,
+        "gender": "Female",
+        "language": "Spanish",
+        "condition": "Lower Back Pain",
+        "visit_type": "Medication management",
+        "chief_complaint": "woke up with back spasm",
+        "doctor": "Dr. Alejandro Reyes",
+        "specialty": "Medicina Familiar",
+        "vitals": {
+          "blood_pressure": "121/73 mmHg",
+          "heart_rate": "72 bpm",
+          "temperature": "97.8F",
+          "weight": "189 lbs",
+          "height": "6'2\"",
+          "bmi": 24.3
+        },
+        "current_medications": [
+          "Ibuprofen PRN",
+          "Multivitamin daily"
+        ],
+        "allergies": "Aspirin",
+        "generated_at": "2026-03-12T08:46:26.638025"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Buenos d\u00edas, Laura. Veo que est\u00e1 aqu\u00ed por su dolor de espalda. Me dice que se despert\u00f3 con un espasmo. \u00bfPuede contarme qu\u00e9 pas\u00f3 exactamente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura S\u00e1nchez",
+          "text": "Ay, doctor, fue horrible. Anoche me acost\u00e9 bien, pero esta ma\u00f1ana cuando trat\u00e9 de levantarme de la cama, me dio un dolor terrible en la espalda baja. Como que se me ator\u00f3 todo."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Entiendo. \u00bfEl dolor se extiende hacia las piernas o se queda solo en la espalda baja? Y en una escala del 1 al 10, \u00bfqu\u00e9 tan fuerte es el dolor?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura S\u00e1nchez",
+          "text": "Se queda en la espalda nom\u00e1s, no baja a las piernas. Ahorita est\u00e1 como en un 7, pero esta ma\u00f1ana estaba en un 9. \u00bfSer\u00e1 que se me movi\u00f3 algo?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Es probable que sea un espasmo muscular, no necesariamente algo estructural. \u00bfHa estado tomando el ibuprofeno que le recetamos antes? \u00bfY ha hecho algo diferente \u00faltimamente, como cargar algo pesado?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura S\u00e1nchez",
+          "text": "S\u00ed, me tom\u00e9 dos ibuprofenos esta ma\u00f1ana. Ayer estuve limpiando la casa para la visita de mi hermana, mov\u00ed algunos muebles... pero doctor, \u00bfno ser\u00e1 algo m\u00e1s serio? Me da miedo que sea\u2014"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Laura, c\u00e1lmese. Por lo que me describe y al examinarla, parece ser un espasmo muscular por el esfuerzo de ayer. No hay signos de alarma. \u00bfHa probado aplicar calor o fr\u00edo en la zona?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura S\u00e1nchez",
+          "text": "No, no he probado nada m\u00e1s. \u00bfQu\u00e9 me recomienda? Y doctor, \u00bfva a necesitar darme algo m\u00e1s fuerte? Es que el ibuprofeno no me est\u00e1 quitando todo el dolor."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Le voy a recetar un relajante muscular que la va a ayudar mucho. Se llama ciclobenzaprina. T\u00f3mese una tableta cada 8 horas por 5 d\u00edas. Tambi\u00e9n puede aplicar calor h\u00famedo 15-20 minutos varias veces al d\u00eda."
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura S\u00e1nchez",
+          "text": "\u00bfY esa medicina es muy cara, doctor? Ya sabe que ando un poco apretada con los gastos. \u00bfNo hay algo m\u00e1s barato?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "No se preocupe, la ciclobenzaprina es gen\u00e9rica y muy econ\u00f3mica. Cuesta alrededor de 40 pesos por 10 tabletas. Mientras tanto, siga con el ibuprofeno cada 6-8 horas para la inflamaci\u00f3n."
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura S\u00e1nchez",
+          "text": "Ah, qu\u00e9 bueno que no es caro. \u00bfY puedo hacer mis actividades normales? \u00bfO tengo que guardar reposo? Tengo que trabajar ma\u00f1ana..."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Puede hacer sus actividades, pero evite cargar cosas pesadas y movimientos bruscos. Si puede, trate de no estar mucho tiempo en la misma posici\u00f3n. El reposo completo en cama no es recomendable."
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura S\u00e1nchez",
+          "text": "\u00bfY cu\u00e1ndo deber\u00eda sentirme mejor, doctor? \u00bfY si no mejoro?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Deber\u00eda empezar a sentir mejor\u00eda en 2-3 d\u00edas. Si en una semana no hay mejor\u00eda significativa, o si el dolor empeora o se extiende a las piernas, regrese inmediatamente. \u00bfAlguna otra pregunta?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura S\u00e1nchez",
+          "text": "Creo que no, doctor. Muchas gracias. Voy a seguir sus indicaciones al pie de la letra."
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente femenina de 58 a\u00f1os con antecedente de lumbalgia cr\u00f3nica presenta espasmo muscular agudo en regi\u00f3n lumbar posterior a actividad f\u00edsica (limpieza y movimiento de muebles). Dolor localizado sin irradiaci\u00f3n, intensidad 7/10, que ha mejorado parcialmente con ibuprofeno. Examen f\u00edsico consistente con espasmo muscular sin signos de alarma neurol\u00f3gica.",
+        "plan": "1. Ciclobenzaprina 10mg cada 8 horas por 5 d\u00edas para relajaci\u00f3n muscular. 2. Continuar ibuprofeno 400mg cada 6-8 horas para antiinflamaci\u00f3n. 3. Aplicaci\u00f3n de calor h\u00famedo local 15-20 minutos varias veces al d\u00eda. 4. Actividad f\u00edsica moderada evitando esfuerzos excesivos y posturas prolongadas. 5. Educaci\u00f3n sobre mec\u00e1nica corporal y prevenci\u00f3n.",
+        "follow_up": "Cita de seguimiento si no hay mejor\u00eda en 7 d\u00edas. Regresar inmediatamente si presenta empeoramiento del dolor, irradiaci\u00f3n hacia extremidades inferiores, debilidad, entumecimiento o disfunci\u00f3n vesical/intestinal. Control de rutina en 2 semanas para evaluaci\u00f3n de manejo cr\u00f3nico de lumbalgia."
+      },
+      "turn_count": 16,
+      "quality_score": "pass",
+      "quality_notes": []
+    },
+    {
+      "conversation_id": "b31e5884-2d41-4a1c-ac50-60056d3459e0",
+      "metadata": {
+        "patient_id": "11AA09B3",
+        "patient_name": "Isabella Torres",
+        "age": 21,
+        "gender": "Female",
+        "language": "Spanish",
+        "condition": "Heart Failure",
+        "visit_type": "Medication management",
+        "chief_complaint": "general fatigue",
+        "doctor": "Dra. Sof\u00eda Mendoza",
+        "specialty": "Medicina Interna",
+        "vitals": {
+          "blood_pressure": "126/78 mmHg",
+          "heart_rate": "76 bpm",
+          "temperature": "98.6F",
+          "weight": "174 lbs",
+          "height": "6'0\"",
+          "bmi": 23.6
+        },
+        "current_medications": [
+          "Multivitamin daily",
+          "Ibuprofen PRN"
+        ],
+        "allergies": "Sulfa drugs",
+        "generated_at": "2026-03-12T08:46:28.077348"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Buenos d\u00edas Isabella, me da mucho gusto verte. Veo que vienes hoy por fatiga general. Cu\u00e9ntame, \u00bfc\u00f3mo te has sentido \u00faltimamente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Torres",
+          "text": "Hola doctora. Pues me siento muy cansada todo el tiempo. Es como si no tuviera energ\u00eda para nada, ni siquiera para subir las escaleras de mi casa."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Entiendo tu preocupaci\u00f3n. Dime, \u00bfhas tenido falta de aire o hinchaz\u00f3n en las piernas o pies? Y cu\u00e9ntame sobre tus medicamentos actuales."
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Torres",
+          "text": "S\u00ed, me falta el aire cuando camino r\u00e1pido. Sobre medicamentos, solo tomo vitaminas y ibuprofeno cuando me duele algo. \u00bfEso est\u00e1 mal?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Isabella, me preocupa que no est\u00e9s tomando medicamentos espec\u00edficos para tu insuficiencia card\u00edaca. \u00bfRecuerdas qu\u00e9 medicamentos te hab\u00edan recetado antes?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Torres",
+          "text": "S\u00ed, hab\u00eda unos medicamentos pero... doctora, es que son muy caros y perd\u00ed mi trabajo hace unos meses. No he podido comprarlos."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Comprendo perfectamente tu situaci\u00f3n. Es muy importante que retomemos tu tratamiento. Hay programas de asistencia y medicamentos gen\u00e9ricos m\u00e1s econ\u00f3micos que podemos considerar."
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Torres",
+          "text": "\u00bfEn serio? Eso ser\u00eda incre\u00edble. Pero doctora, \u00bfqu\u00e9 tan grave es mi situaci\u00f3n? A veces siento que el coraz\u00f3n me late muy fuerte."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Tus s\u00edntomas sugieren que tu insuficiencia card\u00edaca no est\u00e1 bien controlada. Necesitamos reiniciar medicamentos como un inhibidor de ACE y un diur\u00e9tico para ayudar a tu coraz\u00f3n."
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Torres",
+          "text": "\u00bfY el ibuprofeno que tomo? \u00bfPuedo seguir tom\u00e1ndolo? Lo uso bastante para los dolores de cabeza."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Me alegra que preguntes. El ibuprofeno no es recomendable para personas con insuficiencia card\u00edaca porque puede empeorar la retenci\u00f3n de l\u00edquidos. Te voy a recetar acetaminof\u00e9n en su lugar."
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Torres",
+          "text": "Ay, no sab\u00eda eso. \u00bfY cu\u00e1ndo voy a empezar a sentirme mejor con los nuevos medicamentos?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Generalmente en 1-2 semanas deber\u00edas notar mejor\u00eda en la fatiga y falta de aire. Tambi\u00e9n quiero que lleves un registro diario de tu peso y limites la sal en tu dieta."
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Torres",
+          "text": "Est\u00e1 bien doctora. \u00bfY cu\u00e1ndo tengo que regresar a verla?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Te quiero ver en dos semanas para evaluar c\u00f3mo respondes al tratamiento. Mientras tanto, si tienes dificultad respiratoria severa o aumentas m\u00e1s de 2 kilos en un d\u00eda, ven inmediatamente."
+        },
+        {
+          "role": "patient",
+          "speaker": "Isabella Torres",
+          "text": "Perfecto doctora. Muchas gracias por ayudarme con lo de los medicamentos m\u00e1s baratos. Me siento m\u00e1s tranquila ahora."
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente de 21 a\u00f1os con insuficiencia card\u00edaca diagnosticada hace 5 a\u00f1os, actualmente sintom\u00e1tica con fatiga, disnea de esfuerzo y palpitaciones. Ha discontinuado medicamentos card\u00edacos por razones econ\u00f3micas. Uso inadecuado de ibuprofeno que puede exacerbar su condici\u00f3n. Signos vitales estables pero s\u00edntomas sugieren descompensaci\u00f3n de insuficiencia card\u00edaca.",
+        "plan": "Reiniciar terapia m\u00e9dica \u00f3ptima para insuficiencia card\u00edaca con inhibidor de ACE y diur\u00e9tico mediante programas de asistencia farmac\u00e9utica. Discontinuar ibuprofeno y cambiar a acetaminof\u00e9n. Educaci\u00f3n sobre restricci\u00f3n de sodio y monitoreo diario de peso. Seguimiento estrecho para ajuste de medicamentos.",
+        "follow_up": "Cita de control en 2 semanas para evaluar respuesta al tratamiento y ajustar dosis seg\u00fan sea necesario. Instrucciones claras de regresar inmediatamente si presenta disnea severa o aumento de peso mayor a 2 kg en 24 horas."
+      },
+      "turn_count": 16,
+      "quality_score": "pass",
+      "quality_notes": []
+    },
+    {
+      "conversation_id": "74442d66-2be3-4fe2-90c2-a8ff0e88a1b6",
+      "metadata": {
+        "patient_id": "7BFA2F43",
+        "patient_name": "Laura Rivera",
+        "age": 49,
+        "gender": "Female",
+        "language": "Spanish",
+        "condition": "Anxiety Disorder",
+        "visit_type": "Annual wellness exam",
+        "chief_complaint": "panic attacks",
+        "doctor": "Dr. Roberto Fuentes",
+        "specialty": "Medicina Familiar",
+        "vitals": {
+          "blood_pressure": "113/78 mmHg",
+          "heart_rate": "80 bpm",
+          "temperature": "98.3F",
+          "weight": "194 lbs",
+          "height": "5'3\"",
+          "bmi": 34.4
+        },
+        "current_medications": [
+          "Buspirone 10mg",
+          "Escitalopram 10mg"
+        ],
+        "allergies": "NKDA",
+        "generated_at": "2026-03-12T08:46:31.256479"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dr. Roberto Fuentes",
+          "text": "Buenos d\u00edas, Laura. \u00bfC\u00f3mo se ha sentido desde nuestra \u00faltima visita? Veo que est\u00e1 aqu\u00ed para su examen anual de bienestar, pero mencion\u00f3 ataques de p\u00e1nico."
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura Rivera",
+          "text": "Buenos d\u00edas, doctor. S\u00ed, he estado teniendo m\u00e1s ataques de p\u00e1nico \u00faltimamente. Me dan como tres veces por semana y me asustan mucho. Siento que me voy a morir."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Roberto Fuentes",
+          "text": "Entiendo lo aterrador que pueden ser. \u00bfHa estado tomando sus medicamentos regularmente? El buspirone y escitalopram que le recetamos el a\u00f1o pasado."
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura Rivera",
+          "text": "S\u00ed, los tomo todos los d\u00edas. Pero a veces se me olvida en los fines de semana. \u00bfEso puede ser el problema? Y doctor, \u00bfestos medicamentos son muy caros?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Roberto Fuentes",
+          "text": "S\u00ed, olvidar las dosis puede afectar la efectividad. Es importante tomarlos consistentemente. Podemos hablar de opciones gen\u00e9ricas m\u00e1s econ\u00f3micas. D\u00edgame, \u00bfqu\u00e9 siente durante estos ataques?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura Rivera",
+          "text": "Me late muy fuerte el coraz\u00f3n, sudo mucho, y siento como si no pudiera respirar. Tambi\u00e9n me tiemblan las manos. \u00bfSer\u00e1 que necesito m\u00e1s medicina?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Roberto Fuentes",
+          "text": "Esos son s\u00edntomas t\u00edpicos de ataques de p\u00e1nico. Su presi\u00f3n arterial est\u00e1 bien hoy, 113/78. Antes de ajustar medicamentos, hablemos de t\u00e9cnicas de respiraci\u00f3n y relajaci\u00f3n. \u00bfHa probado alguna?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura Rivera",
+          "text": "No mucho, doctor. Mi hermana me dice que haga yoga pero no tengo tiempo. Trabajo dos empleos y... \u00bfusted cree que el estr\u00e9s del trabajo me est\u00e1 empeorando?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Roberto Fuentes",
+          "text": "Absolutamente, el estr\u00e9s laboral puede intensificar la ansiedad. Vamos a aumentar su escitalopram a 15mg y le dar\u00e9 ejercicios de respiraci\u00f3n simples que puede hacer en 5 minutos."
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura Rivera",
+          "text": "\u00bfY qu\u00e9 tal mi peso, doctor? He subido mucho y me da m\u00e1s ansiedad. \u00bfLos medicamentos me hacen engordar?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Roberto Fuentes",
+          "text": "Su BMI est\u00e1 en 34.4, que es alto. El escitalopram puede causar aumento de peso en algunos pacientes. Hablemos de cambios diet\u00e9ticos graduales y ejercicio ligero, como caminar."
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura Rivera",
+          "text": "Est\u00e1 bien, doctor. \u00bfCu\u00e1ndo deber\u00eda volver? Y si me dan ataques muy fuertes, \u00bfqu\u00e9 hago?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Roberto Fuentes",
+          "text": "Regrese en 6 semanas para evaluar el ajuste de medicamento. Si tiene ataques severos, use las t\u00e9cnicas de respiraci\u00f3n y llame si no mejoran. Le dar\u00e9 mi n\u00famero directo."
+        },
+        {
+          "role": "patient",
+          "speaker": "Laura Rivera",
+          "text": "Muchas gracias, doctor. Me siento mejor sabiendo que hay un plan. \u00bfMe puede dar por escrito lo de los ejercicios de respiraci\u00f3n?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Roberto Fuentes",
+          "text": "Por supuesto, le dar\u00e9 una hoja informativa. Recuerde tomar los medicamentos diariamente y sea paciente consigo misma. Est\u00e1 tomando los pasos correctos para mejorar."
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente de 49 a\u00f1os con trastorno de ansiedad establecido presenta empeoramiento de ataques de p\u00e1nico (3x por semana) posiblemente relacionado con adherencia inconsistente a medicamentos y estr\u00e9s laboral elevado. Obesidad grado II (BMI 34.4) que puede contribuir a ansiedad. Signos vitales estables. S\u00edntomas consistentes con ataques de p\u00e1nico t\u00edpicos.",
+        "plan": "1. Aumentar escitalopram de 10mg a 15mg diarios, 2. Mantener buspirone 10mg, 3. Educar sobre t\u00e9cnicas de respiraci\u00f3n y relajaci\u00f3n, 4. Discutir opciones gen\u00e9ricas para reducir costos, 5. Counseling sobre p\u00e9rdida de peso gradual con dieta y ejercicio ligero, 6. Proporcionar material educativo sobre manejo de crisis de p\u00e1nico",
+        "follow_up": "Cita de seguimiento en 6 semanas para evaluar respuesta al ajuste de medicamento. Instruir a paciente contactar si ataques de p\u00e1nico severos persisten a pesar de t\u00e9cnicas de manejo. Monitorear adherencia a medicamentos y progreso en manejo de peso."
+      },
+      "turn_count": 15,
+      "quality_score": "pass",
+      "quality_notes": []
+    },
+    {
+      "conversation_id": "6a78894d-d4ef-4868-80b7-d7f1cab5088d",
+      "metadata": {
+        "patient_id": "3507341B",
+        "patient_name": "Patricia L\u00f3pez",
+        "age": 29,
+        "gender": "Female",
+        "language": "Spanish",
+        "condition": "IBS",
+        "visit_type": "Annual wellness exam",
+        "chief_complaint": "general fatigue",
+        "doctor": "Dr. Alejandro Reyes",
+        "specialty": "Medicina Familiar",
+        "vitals": {
+          "blood_pressure": "120/73 mmHg",
+          "heart_rate": "69 bpm",
+          "temperature": "97.9F",
+          "weight": "147 lbs",
+          "height": "5'7\"",
+          "bmi": 23.0
+        },
+        "current_medications": [
+          "Ibuprofen PRN",
+          "None currently"
+        ],
+        "allergies": "NKDA",
+        "generated_at": "2026-03-12T08:46:56.317953"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Buenos d\u00edas Patricia, es un gusto verla nuevamente. Veo que ha venido para su examen anual de bienestar. \u00bfC\u00f3mo se ha estado sintiendo \u00faltimamente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Patricia L\u00f3pez",
+          "text": "Hola doctor. Bueno, en general bien, pero he estado muy cansada \u00faltimamente. Como que no tengo energ\u00eda para nada, ni siquiera para las cosas que antes me gustaba hacer."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Entiendo su preocupaci\u00f3n. \u00bfHace cu\u00e1nto tiempo ha notado este cansancio? \u00bfY c\u00f3mo ha estado su intestino irritable? \u00bfHa tenido alg\u00fan brote reciente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Patricia L\u00f3pez",
+          "text": "El cansancio comenz\u00f3 hace como dos meses. Mi intestino ha estado relativamente tranquilo, gracias a Dios. Tal vez algunos d\u00edas con un poco de hinchaz\u00f3n, pero nada como antes."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Me alegra saber que su SII est\u00e1 controlado. Respecto al cansancio, \u00bfc\u00f3mo est\u00e1 durmiendo? \u00bfCu\u00e1ntas horas duerme por noche y se siente descansada al despertar?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Patricia L\u00f3pez",
+          "text": "Duermo como siete horas, pero me despierto sinti\u00e9ndome como si no hubiera dormido nada. Y doctor, \u00bfesto podr\u00eda ser algo serio? Me tiene preocupada porque nunca me hab\u00eda sentido as\u00ed."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Es natural que se preocupe, pero hay muchas causas posibles para la fatiga. Sus signos vitales est\u00e1n normales hoy. \u00bfHa notado cambios en su apetito, peso, o estado de \u00e1nimo? \u00bfHa estado bajo m\u00e1s estr\u00e9s \u00faltimamente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Patricia L\u00f3pez",
+          "text": "Ahora que lo menciona, s\u00ed he estado un poco m\u00e1s estresada en el trabajo. Y tal vez he perdido un poco el apetito. \u00bfCree que sea por el estr\u00e9s? Espero que no necesite estudios costosos porque..."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "El estr\u00e9s definitivamente puede causar fatiga. Pero tambi\u00e9n queremos descartar otras causas como anemia o problemas de tiroides. Voy a ordenar algunos an\u00e1lisis b\u00e1sicos de sangre que normalmente est\u00e1n cubiertos por el seguro."
+        },
+        {
+          "role": "patient",
+          "speaker": "Patricia L\u00f3pez",
+          "text": "Est\u00e1 bien, eso me tranquiliza un poco sobre el costo. \u00bfY mientras tanto qu\u00e9 puedo hacer? Es que me est\u00e1 afectando en mi trabajo y en casa con mi familia."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Entiendo completamente. Por ahora, trate de mantener una rutina de sue\u00f1o regular, hacer ejercicio ligero como caminar, y considerar t\u00e9cnicas de manejo de estr\u00e9s como respiraci\u00f3n profunda o meditaci\u00f3n."
+        },
+        {
+          "role": "patient",
+          "speaker": "Patricia L\u00f3pez",
+          "text": "S\u00ed, puedo intentar eso. \u00bfY sobre mi medicamento de ibuprofeno que tomo de vez en cuando? \u00bfEso podr\u00eda estar causando el cansancio?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "El ibuprofeno ocasional no suele causar fatiga. Est\u00e1 bien que lo tome cuando lo necesite. Una vez que tengamos los resultados de laboratorio, podremos hacer un plan m\u00e1s espec\u00edfico."
+        },
+        {
+          "role": "patient",
+          "speaker": "Patricia L\u00f3pez",
+          "text": "Perfecto doctor. \u00bfCu\u00e1ndo tendr\u00e9 los resultados? Y si todo sale normal, \u00bfqu\u00e9 seguir\u00eda?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Los resultados estar\u00e1n listos en 2-3 d\u00edas. Si salen normales, nos enfocaremos m\u00e1s en el manejo del estr\u00e9s y h\u00e1bitos de vida. Pero si algo sale alterado, la llamar\u00e9 inmediatamente para discutir los pr\u00f3ximos pasos."
+        },
+        {
+          "role": "patient",
+          "speaker": "Patricia L\u00f3pez",
+          "text": "Muchas gracias doctor. Me siento mejor sabiendo que vamos a revisar todo. \u00bfNecesito programar otra cita o usted me llamar\u00e1?"
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente femenina de 29 a\u00f1os con historia de s\u00edndrome de intestino irritable bien controlado, presenta con fatiga generalizada de 2 meses de duraci\u00f3n. Signos vitales normales. S\u00edntomas posiblemente relacionados con estr\u00e9s laboral aumentado. Se debe descartar causas org\u00e1nicas como anemia, disfunci\u00f3n tiroidea y deficiencias nutricionales.",
+        "plan": "1. Laboratorios: hemograma completo, panel metab\u00f3lico b\u00e1sico, TSH, vitamina B12 y vitamina D. 2. Recomendar higiene del sue\u00f1o, ejercicio ligero regular. 3. T\u00e9cnicas de manejo de estr\u00e9s. 4. Continuar ibuprofeno seg\u00fan necesidad. 5. Seguimiento telef\u00f3nico con resultados de laboratorio.",
+        "follow_up": "Llamada telef\u00f3nica en 2-3 d\u00edas para discutir resultados de laboratorio. Si los estudios son normales, cita de seguimiento en 4-6 semanas para evaluar respuesta a modificaciones de estilo de vida y manejo de estr\u00e9s. Regresar antes si los s\u00edntomas empeoran o aparecen nuevos s\u00edntomas."
+      },
+      "turn_count": 16,
+      "quality_score": "pass",
+      "quality_notes": []
+    },
+    {
+      "conversation_id": "a985c0c8-5d6d-4aac-a5aa-b357144cbf79",
+      "metadata": {
+        "patient_id": "1BDB8862",
+        "patient_name": "Camila Gonz\u00e1lez",
+        "age": 34,
+        "gender": "Female",
+        "language": "Spanish",
+        "condition": "Migraine",
+        "visit_type": "Lab results review",
+        "chief_complaint": "vision changes before headache",
+        "doctor": "Dra. Valentina Cruz",
+        "specialty": "Medicina Interna",
+        "vitals": {
+          "blood_pressure": "117/76 mmHg",
+          "heart_rate": "79 bpm",
+          "temperature": "98.6F",
+          "weight": "169 lbs",
+          "height": "5'3\"",
+          "bmi": 29.9
+        },
+        "current_medications": [
+          "Multivitamin daily",
+          "None currently"
+        ],
+        "allergies": "NKDA",
+        "generated_at": "2026-03-12T08:46:57.752477"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Buenos d\u00edas, Camila. Me da mucho gusto verla. Vengo a revisar sus resultados de laboratorio que ordenamos la semana pasada. \u00bfC\u00f3mo se ha sentido desde nuestra \u00faltima consulta?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Camila Gonz\u00e1lez",
+          "text": "Hola doctora. Pues mire, he tenido m\u00e1s dolores de cabeza esta semana, y lo que m\u00e1s me preocupa es que antes de que me d\u00e9 el dolor veo como lucecitas raras. Nunca me hab\u00eda pasado eso antes."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Entiendo su preocupaci\u00f3n. Esas 'lucecitas' que describe podr\u00edan ser parte del aura de la migra\u00f1a. \u00bfPuede describir mejor lo que ve? \u00bfSon como destellos, l\u00edneas en zigzag, o puntos brillantes?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Camila Gonz\u00e1lez",
+          "text": "S\u00ed, son como l\u00edneas brillantes que se mueven, como zigzag. Duran como unos 20 minutos y despu\u00e9s me viene el dolor de cabeza horrible. \u00bfEso es normal? Me da mucho miedo que sea algo grave."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Lo que describe es muy caracter\u00edstico del aura visual de migra\u00f1a. Es com\u00fan que aparezca despu\u00e9s de a\u00f1os con migra\u00f1a simple. Sus ex\u00e1menes de sangre salieron normales - hemograma completo, funci\u00f3n hep\u00e1tica y renal est\u00e1n bien."
+        },
+        {
+          "role": "patient",
+          "speaker": "Camila Gonz\u00e1lez",
+          "text": "Ay, qu\u00e9 alivio que los an\u00e1lisis est\u00e9n bien. Pero doctora, estos dolores me est\u00e1n afectando mucho el trabajo. \u00bfHay alg\u00fan medicamento que pueda tomar? Espero que no sea muy caro porque..."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Por supuesto, entiendo perfectamente. Hay varias opciones de tratamiento efectivas y accesibles. Podemos empezar con sumatript\u00e1n para las crisis agudas, que es gen\u00e9rico y econ\u00f3mico."
+        },
+        {
+          "role": "patient",
+          "speaker": "Camila Gonz\u00e1lez",
+          "text": "\u00bfY ese medicamento es seguro? \u00bfNo va a tener efectos secundarios? Es que yo leo en internet y me da mucho miedo tomar medicamentos nuevos."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Es comprensible su preocupaci\u00f3n. El sumatript\u00e1n es muy seguro cuando se usa correctamente. Algunos pacientes pueden sentir un poco de opresi\u00f3n en el pecho o somnolencia, pero son efectos temporales y leves."
+        },
+        {
+          "role": "patient",
+          "speaker": "Camila Gonz\u00e1lez",
+          "text": "\u00bfY cu\u00e1ndo debo tomarlo? \u00bfApenas vea las lucecitas o cuando ya me duela la cabeza? Porque a veces no estoy segura si va a venir el dolor o no."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Excelente pregunta. Es mejor tomarlo tan pronto como empiece el dolor de cabeza, no durante el aura. Si lo toma muy temprano durante las lucecitas, puede no ser tan efectivo."
+        },
+        {
+          "role": "patient",
+          "speaker": "Camila Gonz\u00e1lez",
+          "text": "Ah, entiendo. \u00bfY hay algo que pueda hacer para prevenir que me den? Como ejercicio o cambios en la comida. Mi mam\u00e1 dice que es por el estr\u00e9s del trabajo."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Su mam\u00e1 tiene raz\u00f3n parcialmente. El estr\u00e9s s\u00ed puede desencadenar migra\u00f1as. Le recomiendo mantener horarios regulares de sue\u00f1o, ejercicio moderado, evitar ayunos prolongados y identificar sus factores desencadenantes espec\u00edficos."
+        },
+        {
+          "role": "patient",
+          "speaker": "Camila Gonz\u00e1lez",
+          "text": "\u00bfY cada cu\u00e1ndo tengo que venir a verla? \u00bfVa a necesitar m\u00e1s estudios? Porque con el seguro a veces es complicado conseguir las citas r\u00e1pido."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Por ahora no necesita m\u00e1s estudios. La veo en un mes para evaluar c\u00f3mo responde al tratamiento. Si las migra\u00f1as son muy frecuentes, m\u00e1s de 4 al mes, consideraremos un tratamiento preventivo. \u00bfAlguna otra pregunta?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Camila Gonz\u00e1lez",
+          "text": "No doctora, creo que me ha explicado todo muy bien. Me siento m\u00e1s tranquila sabiendo que los an\u00e1lisis salieron normales y que hay tratamiento. Muchas gracias por su paciencia."
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente femenina de 34 a\u00f1os con migra\u00f1a cr\u00f3nica de 12 a\u00f1os de evoluci\u00f3n que ahora presenta aura visual t\u00edpica (escotomas centelleantes en zigzag de 20 minutos de duraci\u00f3n) seguida de cefalea. Laboratorios normales. Sin signos de alarma neurol\u00f3gica. Evoluci\u00f3n de migra\u00f1a sin aura a migra\u00f1a con aura.",
+        "plan": "Iniciar sumatript\u00e1n 50mg v\u00eda oral para crisis agudas, tomar al inicio del dolor de cabeza. Educaci\u00f3n sobre factores desencadenantes y medidas no farmacol\u00f3gicas: higiene del sue\u00f1o, ejercicio regular, evitar ayunos. Llevar diario de cefaleas para identificar patrones.",
+        "follow_up": "Control en 4 semanas para evaluar respuesta al tratamiento y frecuencia de crisis. Si presenta m\u00e1s de 4 episodios al mes, considerar tratamiento preventivo. Regresar antes si presenta s\u00edntomas neurol\u00f3gicos nuevos o cambios en el patr\u00f3n de cefalea."
+      },
+      "turn_count": 16,
+      "quality_score": "pass",
+      "quality_notes": []
+    },
+    {
+      "conversation_id": "160ffd57-4e60-45a6-823e-ddcf6e90d1bc",
+      "metadata": {
+        "patient_id": "C15F8A1F",
+        "patient_name": "Ana Hern\u00e1ndez",
+        "age": 78,
+        "gender": "Female",
+        "language": "Spanish",
+        "condition": "Crohn's Disease",
+        "visit_type": "Urgent care visit",
+        "chief_complaint": "follow-up on recent labs",
+        "doctor": "Dra. Valentina Cruz",
+        "specialty": "Medicina Interna",
+        "vitals": {
+          "blood_pressure": "120/77 mmHg",
+          "heart_rate": "77 bpm",
+          "temperature": "98.6F",
+          "weight": "170 lbs",
+          "height": "5'11\"",
+          "bmi": 23.7
+        },
+        "current_medications": [
+          "None currently",
+          "Ibuprofen PRN"
+        ],
+        "allergies": "Sulfa drugs",
+        "generated_at": "2026-03-12T08:46:58.866243"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Buenos d\u00edas, Sra. Hern\u00e1ndez. Me alegra verla hoy. Entiendo que viene para revisar los resultados de sus an\u00e1lisis recientes. \u00bfC\u00f3mo se ha estado sintiendo desde que nos vimos la \u00faltima vez?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana Hern\u00e1ndez",
+          "text": "Buenos d\u00edas, doctora. Bueno, la verdad es que me he sentido bastante cansada \u00faltimamente y he tenido algunos dolores en el est\u00f3mago. Por eso me preocup\u00e9 cuando me dijeron que viniera urgente por los resultados."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Entiendo su preocupaci\u00f3n. He revisado sus an\u00e1lisis y hay algunas cosas que necesitamos discutir. Sus niveles de inflamaci\u00f3n est\u00e1n elevados, lo que sugiere que su enfermedad de Crohn podr\u00eda estar activa nuevamente. Tambi\u00e9n veo que sus niveles de hierro est\u00e1n bajos."
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana Hern\u00e1ndez",
+          "text": "\u00bfEso significa que la enfermedad est\u00e1 empeorando? Doctora, yo no he tomado mis medicamentos desde hace como seis meses porque... bueno, son muy caros y pens\u00e9 que ya me sent\u00eda mejor."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Comprendo la preocupaci\u00f3n por los costos, Sra. Hern\u00e1ndez, pero la enfermedad de Crohn es cr\u00f3nica y requiere tratamiento continuo para mantenerla bajo control. Al suspender los medicamentos, la inflamaci\u00f3n intestinal puede regresar."
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana Hern\u00e1ndez",
+          "text": "Pero doctora, \u00bfno hay algo m\u00e1s barato que pueda tomar? He estado tomando ibuprofeno cuando me duele mucho. \u00bfEso no ayuda con la inflamaci\u00f3n?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Me preocupa que est\u00e9 tomando ibuprofeno, Sra. Hern\u00e1ndez. Los medicamentos antiinflamatorios como el ibuprofeno pueden empeorar la enfermedad de Crohn y causar m\u00e1s inflamaci\u00f3n intestinal. Es importante que lo suspenda inmediatamente."
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana Hern\u00e1ndez",
+          "text": "\u00bfEn serio? Nadie me hab\u00eda dicho eso antes. Ay, Dios m\u00edo, \u00bfentonces he estado empeorando las cosas? \u00bfQu\u00e9 puedo hacer ahora?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "No se preocupe demasiado, podemos corregir esto. Vamos a reiniciar su tratamiento para Crohn con mesalazina, que es menos costosa que otros medicamentos. Tambi\u00e9n necesita suplementos de hierro para corregir la anemia."
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana Hern\u00e1ndez",
+          "text": "\u00bfY cu\u00e1nto va a costar todo eso, doctora? Mi pensi\u00f3n no es mucha y ya tengo que pagar otros medicamentos para la presi\u00f3n..."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Voy a darle informaci\u00f3n sobre programas de asistencia farmac\u00e9utica y medicamentos gen\u00e9ricos m\u00e1s econ\u00f3micos. La mesalazina gen\u00e9rica cuesta aproximadamente 800 pesos mensuales, y hay programas que pueden reducir este costo."
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana Hern\u00e1ndez",
+          "text": "Eso suena mejor. \u00bfY qu\u00e9 m\u00e1s tengo que hacer? \u00bfNecesito cambiar algo en mi dieta o...?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "S\u00ed, es importante seguir una dieta blanda por ahora, evitando alimentos que puedan irritar el intestino como comidas picantes, fibra cruda y l\u00e1cteos. Tambi\u00e9n necesitamos repetir sus an\u00e1lisis en cuatro semanas para ver c\u00f3mo responde al tratamiento."
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana Hern\u00e1ndez",
+          "text": "Est\u00e1 bien, doctora. \u00bfY si no mejoro en esas cuatro semanas? \u00bfQu\u00e9 va a pasar entonces?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Valentina Cruz",
+          "text": "Si no hay mejor\u00eda, consideraremos otros tratamientos m\u00e1s fuertes o estudios adicionales como una colonoscopia. Por ahora, concentr\u00e9monos en seguir el plan que hemos discutido. \u00bfTiene alguna otra pregunta?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana Hern\u00e1ndez",
+          "text": "No, creo que ya entend\u00ed todo. Muchas gracias por explicarme, doctora. Voy a seguir sus instrucciones al pie de la letra esta vez."
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente femenina de 78 a\u00f1os con enfermedad de Crohn diagnosticada hace 7 a\u00f1os presenta exacerbaci\u00f3n de la enfermedad secundaria a suspensi\u00f3n de medicaci\u00f3n por 6 meses. Laboratorios muestran marcadores inflamatorios elevados y anemia ferrop\u00e9nica. Uso inadecuado de AINEs (ibuprofeno) que puede estar contribuyendo al brote. Paciente refiere fatiga y dolor abdominal.",
+        "plan": "1. Suspender ibuprofeno inmediatamente, 2. Iniciar mesalazina gen\u00e9rica para control de enfermedad de Crohn, 3. Suplementaci\u00f3n con hierro para correcci\u00f3n de anemia, 4. Dieta blanda evitando irritantes intestinales, 5. Proporcionar informaci\u00f3n sobre programas de asistencia farmac\u00e9utica, 6. Educaci\u00f3n sobre importancia de adherencia al tratamiento",
+        "follow_up": "Control en 4 semanas con repetici\u00f3n de laboratorios para evaluar respuesta al tratamiento. Si no hay mejor\u00eda, considerar escalamiento terap\u00e9utico o estudios endosc\u00f3picos adicionales."
+      },
+      "turn_count": 16,
+      "quality_score": "pass",
+      "quality_notes": []
+    },
+    {
+      "conversation_id": "3bfdd903-67a7-419d-8410-b19cc8605af8",
+      "metadata": {
+        "patient_id": "864480CB",
+        "patient_name": "Ana L\u00f3pez",
+        "age": 62,
+        "gender": "Female",
+        "language": "Spanish",
+        "condition": "Type 2 Diabetes",
+        "visit_type": "Medication management",
+        "chief_complaint": "blurry vision",
+        "doctor": "Dra. Carmen Vargas",
+        "specialty": "Medicina Interna",
+        "vitals": {
+          "blood_pressure": "144/88 mmHg",
+          "heart_rate": "76 bpm",
+          "temperature": "98.6F",
+          "weight": "199 lbs",
+          "height": "5'2\"",
+          "bmi": 36.4
+        },
+        "current_medications": [
+          "Ozempic 0.5mg",
+          "Jardiance 10mg"
+        ],
+        "allergies": "Penicillin",
+        "generated_at": "2026-03-12T08:47:19.432416"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "Buenos d\u00edas, Ana. Me da mucho gusto verla. \u00bfC\u00f3mo se ha sentido desde nuestra \u00faltima consulta?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana L\u00f3pez",
+          "text": "Doctora, buenos d\u00edas. Pues mire, he estado preocupada porque \u00faltimamente veo todo borroso, especialmente cuando leo o veo televisi\u00f3n."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "Entiendo su preocupaci\u00f3n, Ana. \u00bfCu\u00e1ndo empez\u00f3 a notar esta visi\u00f3n borrosa? \u00bfHa sido gradual o de repente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana L\u00f3pez",
+          "text": "Empez\u00f3 hace como tres semanas, doctora. Al principio pens\u00e9 que necesitaba lentes nuevos, pero cada d\u00eda est\u00e1 peor. \u00bfSer\u00e1 por la diabetes?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "Es muy posible que est\u00e9 relacionado con su diabetes. Veo que su presi\u00f3n est\u00e1 un poco elevada hoy, 144 sobre 88. \u00bfHa estado tomando sus medicamentos regularmente?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana L\u00f3pez",
+          "text": "S\u00ed, doctora, tomo el Ozempic y el Jardiance como usted me dijo. Pero a veces se me olvida... tal vez dos o tres veces este mes."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "Ana, es muy importante tomar los medicamentos todos los d\u00edas. La visi\u00f3n borrosa puede indicar que su az\u00facar est\u00e1 descontrolada. Necesitamos hacerle algunos estudios hoy."
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana L\u00f3pez",
+          "text": "\u00bfEstudios? \u00bfQu\u00e9 tipo de estudios, doctora? Porque con el seguro a veces..."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "Necesitamos una hemoglobina glucosilada urgente y la voy a referir con el oftalm\u00f3logo. Su seguro deber\u00eda cubrir estos estudios por ser diab\u00e9tica."
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana L\u00f3pez",
+          "text": "Ay, doctora, \u00bfser\u00e1 algo grave? Mi hermana perdi\u00f3 la vista por la diabetes y tengo mucho miedo."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "Entiendo su miedo, Ana, pero detectarlo a tiempo es lo m\u00e1s importante. Vamos a aumentar su Jardiance a 25mg y necesita ser m\u00e1s estricta con sus medicamentos."
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana L\u00f3pez",
+          "text": "Est\u00e1 bien, doctora. \u00bfY qu\u00e9 puedo hacer mientras tanto? \u00bfHay algo que me ayude con la vista borrosa?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "Por ahora, tome sus medicamentos sin falta, evite los dulces completamente, y use una lupa para leer si es necesario. El oftalm\u00f3logo la evaluar\u00e1 la pr\u00f3xima semana."
+        },
+        {
+          "role": "patient",
+          "speaker": "Ana L\u00f3pez",
+          "text": "De acuerdo, doctora. Voy a ser m\u00e1s cuidadosa con todo. \u00bfCu\u00e1ndo necesito regresar con usted?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Carmen Vargas",
+          "text": "Quiero verla en dos semanas con los resultados del laboratorio y despu\u00e9s de su cita con el oftalm\u00f3logo. Mi asistente le dar\u00e1 todas las \u00f3rdenes y las citas."
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente femenina de 62 a\u00f1os con diabetes tipo 2 de 12 a\u00f1os de evoluci\u00f3n, presenta visi\u00f3n borrosa de 3 semanas de duraci\u00f3n, probablemente secundaria a descontrol gluc\u00e9mico. Presi\u00f3n arterial elevada (144/88). Refiere incumplimiento ocasional del tratamiento farmacol\u00f3gico. Obesidad grado II con BMI de 36.4.",
+        "plan": "Aumentar dosis de Jardiance de 10mg a 25mg diariamente. Mantener Ozempic 0.5mg. Solicitar hemoglobina glucosilada urgente. Referencia a oftalmolog\u00eda para evaluaci\u00f3n de retinopat\u00eda diab\u00e9tica. Reforzar educaci\u00f3n sobre adherencia al tratamiento y control diet\u00e9tico estricto.",
+        "follow_up": "Cita de seguimiento en 2 semanas con resultados de laboratorio y posterior a evaluaci\u00f3n oftalmol\u00f3gica. Monitoreo de presi\u00f3n arterial y control gluc\u00e9mico."
+      },
+      "turn_count": 15,
+      "quality_score": "pass",
+      "quality_notes": []
+    },
+    {
+      "conversation_id": "0a9b4490-ee74-48da-8523-5e18629a4881",
+      "metadata": {
+        "patient_id": "177AB91E",
+        "patient_name": "Paula Mart\u00ednez",
+        "age": 23,
+        "gender": "Female",
+        "language": "Spanish",
+        "condition": "Gout",
+        "visit_type": "Sick visit",
+        "chief_complaint": "follow-up on recent labs",
+        "doctor": "Dr. Alejandro Reyes",
+        "specialty": "Medicina Familiar",
+        "vitals": {
+          "blood_pressure": "122/70 mmHg",
+          "heart_rate": "75 bpm",
+          "temperature": "98.3F",
+          "weight": "140 lbs",
+          "height": "5'3\"",
+          "bmi": 24.8
+        },
+        "current_medications": [
+          "Multivitamin daily",
+          "None currently"
+        ],
+        "allergies": "Penicillin",
+        "generated_at": "2026-03-12T08:47:24.490474"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Hola Paula, \u00bfc\u00f3mo se encuentra hoy? Veo que viene para revisar los resultados de sus an\u00e1lisis de laboratorio."
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Mart\u00ednez",
+          "text": "Hola doctor. S\u00ed, estoy un poco nerviosa por los resultados. He estado sintiendo algo de dolor en el dedo gordo del pie otra vez, no tan fuerte como antes, pero me preocupa."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Entiendo su preocupaci\u00f3n. Revis\u00e9 sus resultados y su nivel de \u00e1cido \u00farico est\u00e1 en 8.2 mg/dL, lo cual sigue estando elevado. El nivel normal deber\u00eda estar por debajo de 6.0. \u00bfCu\u00e1ndo empez\u00f3 a sentir el dolor en el pie?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Mart\u00ednez",
+          "text": "Hace como una semana. Pens\u00e9 que tal vez hab\u00eda caminado mucho, pero ahora que me dice sobre el \u00e1cido \u00farico... \u00bfeso significa que la gota est\u00e1 empeorando?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "No necesariamente empeorando, pero indica que necesitamos ser m\u00e1s agresivos con el tratamiento. El dolor que describe sugiere que podr\u00eda estar teniendo otro episodio. \u00bfHa estado siguiendo la dieta baja en purinas que discutimos?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Mart\u00ednez",
+          "text": "He tratado, pero es dif\u00edcil. He reducido la carne roja y no tomo cerveza, pero admito que a veces como mariscos. \u00bfTendr\u00e9 que tomar medicamento ahora?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "S\u00ed, creo que es momento de iniciar medicaci\u00f3n preventiva. Le recomiendo alopurinol, que ayuda a reducir la producci\u00f3n de \u00e1cido \u00farico. Empezar\u00edamos con una dosis baja y la ajustar\u00edamos seg\u00fan sea necesario."
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Mart\u00ednez",
+          "text": "\u00bfEs caro ese medicamento? Y... perd\u00f3n por interrumpir, pero \u00bftendr\u00e9 que tomarlo para siempre? Es que soy muy joven para estar tomando medicinas todo el tiempo."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "El alopurinol es un medicamento gen\u00e9rico bastante econ\u00f3mico. En cuanto a la duraci\u00f3n, generalmente es un tratamiento a largo plazo, pero con buen control podr\u00edamos evaluar ajustes en el futuro. Es importante prevenir da\u00f1o en las articulaciones."
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Mart\u00ednez",
+          "text": "Est\u00e1 bien, entiendo. \u00bfHay algo m\u00e1s que pueda hacer adem\u00e1s del medicamento? Quiero hacer todo lo posible para controlar esto naturalmente tambi\u00e9n."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Excelente actitud. Mantenga la dieta baja en purinas, tome mucha agua, limite el alcohol completamente, y el ejercicio regular ayuda mucho. Tambi\u00e9n las cerezas pueden tener efecto antiinflamatorio."
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Mart\u00ednez",
+          "text": "\u00bfCerezas? No sab\u00eda eso. \u00bfCu\u00e1ndo debo empezar el alopurinol y qu\u00e9 efectos secundarios debo vigilar?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "Puede empezar ma\u00f1ana. Los efectos secundarios son raros, pero vigile erupciones en la piel, n\u00e1useas o malestar estomacal. Recuerde que es al\u00e9rgica a la penicilina, pero el alopurinol es seguro para usted."
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Mart\u00ednez",
+          "text": "Perfecto, doctor. \u00bfCu\u00e1ndo necesito regresar para ver c\u00f3mo est\u00e1 funcionando el tratamiento?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dr. Alejandro Reyes",
+          "text": "En 6 semanas haremos nuevos an\u00e1lisis para ver c\u00f3mo responde al medicamento. Mientras tanto, si el dolor empeora o tiene efectos secundarios, no dude en contactarme. \u00bfAlguna otra pregunta?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Paula Mart\u00ednez",
+          "text": "No, creo que est\u00e1 todo claro. Muchas gracias doctor, me siento m\u00e1s tranquila ahora que tenemos un plan."
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Paciente de 23 a\u00f1os con gota diagnosticada hace 1 a\u00f1o, presenta seguimiento por laboratorios con \u00e1cido \u00farico elevado (8.2 mg/dL, normal <6.0). Refiere dolor leve en dedo gordo del pie desde hace una semana, compatible con episodio de gota. Adherencia parcial a dieta baja en purinas. Requiere inicio de terapia farmacol\u00f3gica preventiva.",
+        "plan": "Iniciar alopurinol en dosis baja con ajuste gradual seg\u00fan respuesta. Continuar modificaciones diet\u00e9ticas estrictas, aumentar ingesta de agua, ejercicio regular, eliminar alcohol completamente. Educaci\u00f3n sobre alimentos ricos en purinas. Considerar consumo de cerezas por propiedades antiinflamatorias.",
+        "follow_up": "Cita de control en 6 semanas con nuevos an\u00e1lisis de \u00e1cido \u00farico para evaluar respuesta al tratamiento. Contactar antes si presenta efectos adversos o empeoramiento del dolor articular."
+      },
+      "turn_count": 16,
+      "quality_score": "pass",
+      "quality_notes": []
+    },
+    {
+      "conversation_id": "ffeddba0-99f1-464f-8f5f-7de2deb76410",
+      "metadata": {
+        "patient_id": "251EC01C",
+        "patient_name": "Sergio Morales",
+        "age": 52,
+        "gender": "Male",
+        "language": "Spanish",
+        "condition": "Osteoarthritis",
+        "visit_type": "Sick visit",
+        "chief_complaint": "hip pain getting worse",
+        "doctor": "Dra. Sof\u00eda Mendoza",
+        "specialty": "Medicina Interna",
+        "vitals": {
+          "blood_pressure": "129/68 mmHg",
+          "heart_rate": "76 bpm",
+          "temperature": "98.3F",
+          "weight": "194 lbs",
+          "height": "6'0\"",
+          "bmi": 26.3
+        },
+        "current_medications": [
+          "Multivitamin daily",
+          "Ibuprofen PRN"
+        ],
+        "allergies": "NKDA",
+        "generated_at": "2026-03-12T08:47:28.236605"
+      },
+      "turns": [
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Buenos d\u00edas, Sr. Morales. Me da gusto verlo de nuevo. Veo en su expediente que viene porque el dolor de cadera est\u00e1 empeorando. \u00bfPuede contarme m\u00e1s sobre lo que est\u00e1 sintiendo?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Sergio Morales",
+          "text": "Buenos d\u00edas, doctora. S\u00ed, el dolor est\u00e1 horrible. Ya no puedo caminar como antes y me duele hasta cuando estoy sentado viendo televisi\u00f3n. Est\u00e1 peor que nunca."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Lo siento mucho por el dolor que est\u00e1 experimentando. \u00bfCu\u00e1nto tiempo tiene sinti\u00e9ndose as\u00ed de mal? \u00bfY en una escala del 1 al 10, c\u00f3mo calificar\u00eda su dolor ahora?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Sergio Morales",
+          "text": "Como tres semanas ya, doctora. Y el dolor... ay, es como un 8. A veces hasta 9 cuando trato de levantarme de la cama por las ma\u00f1anas. \u00bfEsto va a empeorar m\u00e1s?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Entiendo su preocupaci\u00f3n. La artritis puede tener per\u00edodos de empeoramiento. \u00bfHa estado tomando el ibuprofeno que le recomend\u00e9? \u00bfY ha notado si algo espec\u00edfico hace que el dolor empeore o mejore?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Sergio Morales",
+          "text": "S\u00ed, lo tomo cuando ya no aguanto, pero como que ya no me ayuda mucho. El dolor es peor cuando llueve y cuando camino mucho. Doctora, \u00bfser\u00e1 que necesito una operaci\u00f3n?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Vamos paso a paso. Primero necesito examinarlo. \u00bfMe permite revisar su cadera y ver c\u00f3mo est\u00e1 su movilidad? La cirug\u00eda es una opci\u00f3n, pero hay otras cosas que podemos probar primero."
+        },
+        {
+          "role": "patient",
+          "speaker": "Sergio Morales",
+          "text": "S\u00ed, claro doctora. Pero... \u00bfcu\u00e1nto costar\u00eda una operaci\u00f3n? Con mi seguro y todo, estoy preocupado por el dinero."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Entiendo perfectamente su preocupaci\u00f3n sobre los costos. Mi asistente puede ayudarle con informaci\u00f3n sobre cobertura despu\u00e9s. Por ahora, veo que tiene rigidez marcada y crepitaci\u00f3n en la cadera derecha. \u00bfLe duele cuando hago esto?"
+        },
+        {
+          "role": "patient",
+          "speaker": "Sergio Morales",
+          "text": "\u00a1Ay, s\u00ed doctora! Duele bastante. Es exactamente ah\u00ed donde me molesta m\u00e1s. \u00bfQu\u00e9 significa esa palabra que dijo... crepi-qu\u00e9?"
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Crepitaci\u00f3n es cuando los huesos hacen un sonido o sensaci\u00f3n \u00e1spera al moverse, es com\u00fan en la artritis. Sr. Morales, creo que necesitamos radiograf\u00edas nuevas y ajustar su medicamento para el dolor."
+        },
+        {
+          "role": "patient",
+          "speaker": "Sergio Morales",
+          "text": "\u00bfM\u00e1s radiograf\u00edas? \u00bfNo tengo suficientes ya? Y sobre los medicamentos... \u00bfhay algo m\u00e1s fuerte? El ibuprofeno ya no me funciona para nada."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "Las radiograf\u00edas anteriores son de hace dos a\u00f1os, necesito ver c\u00f3mo ha progresado. Le voy a recetar un antiinflamatorio m\u00e1s fuerte y tambi\u00e9n fisioterapia. Esto puede ayudar mucho con el dolor y la movilidad."
+        },
+        {
+          "role": "patient",
+          "speaker": "Sergio Morales",
+          "text": "Est\u00e1 bien, doctora. \u00bfLa fisioterapia realmente funciona? Mi vecino dice que es p\u00e9rdida de tiempo, pero yo estoy dispuesto a intentar cualquier cosa para sentirme mejor."
+        },
+        {
+          "role": "doctor",
+          "speaker": "Dra. Sof\u00eda Mendoza",
+          "text": "La fisioterapia es muy efectiva para la artritis, Sr. Morales. Puede reducir significativamente el dolor y mejorar su funci\u00f3n. Quiero verlo en tres semanas para evaluar c\u00f3mo responde al tratamiento. Si no mejora, entonces consideraremos otras opciones."
+        }
+      ],
+      "clinical_summary": {
+        "assessment": "Exacerbaci\u00f3n aguda de osteoartritis de cadera derecha con dolor severo (8-9/10), rigidez marcada y crepitaci\u00f3n. S\u00edntomas han empeorado significativamente en las \u00faltimas 3 semanas con limitaci\u00f3n funcional importante. Respuesta inadecuada al ibuprofeno actual.",
+        "plan": "1. Radiograf\u00edas de cadera bilateral para evaluar progresi\u00f3n de cambios degenerativos 2. Cambio de medicaci\u00f3n a naproxeno 500mg dos veces al d\u00eda con protector g\u00e1strico 3. Referir a fisioterapia para programa de ejercicios y manejo del dolor 4. Educaci\u00f3n sobre modificaciones de estilo de vida y t\u00e9cnicas de conservaci\u00f3n articular",
+        "follow_up": "Cita de seguimiento en 3 semanas para evaluar respuesta al tratamiento antiinflamatorio y progreso con fisioterapia. Revisar resultados de radiograf\u00edas y considerar opciones adicionales si no hay mejor\u00eda, incluyendo referencia a ortopedia si es necesario."
+      },
+      "turn_count": 15,
+      "quality_score": "pass",
+      "quality_notes": []
+    }
+  ]
+}
