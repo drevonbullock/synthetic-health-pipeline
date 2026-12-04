@@ -456,8 +456,11 @@ with st.sidebar:
     if api_key:
         st.markdown('<span class="badge badge-green">✓ API Key Loaded</span>', unsafe_allow_html=True)
     else:
-        st.markdown('<span class="badge badge-amber">⚠ API Key Missing</span>', unsafe_allow_html=True)
-        st.warning("Set ANTHROPIC_API_KEY in .env")
+        # Demo mode: no key means a public read-only demo. Browse + Analytics
+        # show the saved sample datasets; generation is switched off so
+        # visitors can't spend API credits.
+        st.markdown('<span class="badge badge-green">◉ Live Demo</span>', unsafe_allow_html=True)
+        st.caption("Showing sample datasets. Generation is turned off in this public demo.")
 
     st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
     st.markdown('<p class="sidebar-section-title">Batch Configuration</p>', unsafe_allow_html=True)
@@ -478,7 +481,7 @@ with st.sidebar:
     st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
     st.markdown("""
     <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:#a3a3a3;text-align:center;padding-top:0.5rem;">
-        Bullock Consulting Group LLC<br>© 2025
+        Built by Drevon Bullock<br>© 2026
     </div>
     """, unsafe_allow_html=True)
 
@@ -493,7 +496,7 @@ st.markdown(f"""
 <div class="tangerine-hero">
     <div class="tangerine-hero-left">
         <h1>Synthetic Health Pipeline</h1>
-        <p>Bullock Consulting Group LLC — Doctor-Patient Conversation Generator for AI Training</p>
+        <p>Doctor-Patient Conversation Generator for AI Training — built by Drevon Bullock</p>
     </div>
     <div class="tangerine-hero-badge">
         ⚕ Production Ready
@@ -617,7 +620,9 @@ with tab_gen:
         }
 
         st.markdown("<div style='height:0.5rem'></div>", unsafe_allow_html=True)
-        run_clicked = st.button("▶  Run Batch", use_container_width=True)
+        run_clicked = st.button("▶  Run Batch", use_container_width=True, disabled=not api_key)
+        if not api_key:
+            st.caption("Generation is off in the public demo. Browse the sample datasets in the next tab.")
 
     with col_log:
         st.markdown('<div class="section-title">Live Output Log</div>', unsafe_allow_html=True)

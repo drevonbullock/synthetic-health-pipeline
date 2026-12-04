@@ -1,0 +1,20 @@
+[client]
+# Hide developer-only chrome (Deploy/Rerun buttons, agent-skills popup)
+# so the public demo looks like a finished product.
+toolbarMode = "viewer"
+
+[theme]
+# The custom CSS in app.py is built for dark. Without this, visitors whose
+# OS is in light mode get Streamlit's light theme underneath and the tab
+# labels + dropdown text turn dark-on-dark.
+base = "dark"
+primaryColor = "#e05d38"
+backgroundColor = "#1c2433"
+secondaryBackgroundColor = "#2a3040"
+textColor = "#e5e5e5"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true

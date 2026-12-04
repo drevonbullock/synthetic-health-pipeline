@@ -1,7 +1,6 @@
 # Synthetic Health Pipeline — Claude Code Instructions
 
 ## Project
-Company: Bullock Consulting Group LLC
 Owner: Drevon Bullock
 Goal: Generate synthetic doctor-patient conversational datasets at production volume
 Target client: C8C.ai (Jen Guggenheim) — multilingual conversational datasets for AI model training
