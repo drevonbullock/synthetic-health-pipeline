@@ -57,14 +57,16 @@ def load_css():
 @st.cache_data(ttl=60)
 def load_all_batches():
     """Return list of (path_str, data) for all batch JSON files, newest first."""
-    files = sorted(OUTPUT_DIR.glob("batch_*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
     results = []
-    for jf in files:
+    for jf in OUTPUT_DIR.glob("batch_*.json"):
         try:
             with open(jf) as f:
                 results.append((str(jf), json.load(f)))
         except Exception:
             pass
+    # Sort by the date saved inside each batch, not the file's timestamp:
+    # on Vercel every file gets the same timestamp, so that order is random.
+    results.sort(key=lambda r: (r[1].get("generated_at", ""), r[0]), reverse=True)
     return results
 
 
