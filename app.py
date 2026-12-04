@@ -18,7 +18,6 @@ ROOT = Path(__file__).parent
 OUTPUT_DIR = ROOT / "output"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
-GITHUB_URL = "https://github.com/drevonbullock/synthetic-health-pipeline"
 LANGUAGES = ["English", "Spanish", "French", "Mandarin", "Portuguese"]
 
 st.set_page_config(
@@ -176,7 +175,6 @@ html(f"""
   <div class="brand">{PULSE_SVG}<span>Synthetic Health Pipeline</span></div>
   <div class="topbar-right">
     <span class="status"><i></i>{status}</span>
-    <a class="toplink" href="{GITHUB_URL}" target="_blank" rel="noopener">View code ↗</a>
   </div>
 </nav>
 <div class="hero-wrap">
@@ -197,8 +195,8 @@ html(f"""
 </div>
 """)
 
-tab_overview, tab_browse, tab_analytics, tab_gen = st.tabs(
-    ["Overview", "Read the visits", "The numbers", "Make new visits"]
+tab_gen, tab_overview, tab_browse, tab_analytics = st.tabs(
+    ["Make new visits", "Overview", "Read the visits", "The numbers"]
 )
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -571,6 +569,5 @@ with tab_gen:
 html(f"""
 <footer class="foot">
   <span>Built by Drevon Bullock · 2026</span>
-  <a href="{GITHUB_URL}" target="_blank" rel="noopener">Source on GitHub ↗</a>
 </footer>
 """)
