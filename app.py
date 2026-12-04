@@ -1,8 +1,12 @@
 import streamlit as st
 import json
 import os
-import pandas as pd
+import re
+from datetime import datetime
+from html import escape
 from pathlib import Path
+
+import pandas as pd
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -10,918 +14,562 @@ load_dotenv()
 from patient_generator import CONDITIONS
 from batch_runner import run_batch
 
-OUTPUT_DIR = Path("output")
+ROOT = Path(__file__).parent
+OUTPUT_DIR = ROOT / "output"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
+LANGUAGES = ["English", "Spanish", "French", "Mandarin", "Portuguese"]
+
 st.set_page_config(
-    page_title="Synthetic Health Pipeline",
-    page_icon="⚕",
+    page_title="Synthetic Health Pipeline · Drevon Bullock",
+    page_icon=str(ROOT / "static" / "favicon.png"),
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
-# ── Tangerine Design System ────────────────────────────────────────────────────
-st.markdown("""
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+api_key = os.environ.get("ANTHROPIC_API_KEY", "")
+DEMO = not api_key  # no key = public read-only demo, generation switched off
 
-<style>
-/* ── Base & Typography ───────────────────────────────────────────── */
-html, body, [class*="css"] {
-    font-family: 'DM Sans', sans-serif;
-    background-color: #1c2433;
-    color: #e5e5e5;
-}
-
-h1, h2, h3, h4, h5, h6,
-.heading { font-family: 'Space Grotesk', sans-serif; }
-
-/* ── App chrome ──────────────────────────────────────────────────── */
-.stApp { background-color: #1c2433; }
-
-/* hide default streamlit chrome */
-#MainMenu, footer, header { visibility: hidden; }
-
-/* ── Sidebar ─────────────────────────────────────────────────────── */
-[data-testid="stSidebar"] {
-    background-color: #2a3040 !important;
-    border-right: 1px solid #3d4354 !important;
-}
-[data-testid="stSidebar"] * { color: #e5e5e5 !important; }
-
-/* sidebar section headers */
-[data-testid="stSidebar"] .sidebar-section-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #a3a3a3 !important;
-    margin: 1.2rem 0 0.4rem;
-}
-
-/* ── Inputs ──────────────────────────────────────────────────────── */
-[data-testid="stSelectbox"] > div > div,
-[data-testid="stNumberInput"] input,
-[data-testid="stSlider"] {
-    background-color: #1c2433 !important;
-    border: 1px solid #3d4354 !important;
-    border-radius: 8px !important;
-    color: #e5e5e5 !important;
-}
-
-[data-testid="stSelectbox"] > div > div:focus-within,
-[data-testid="stNumberInput"] input:focus {
-    border-color: #e05d38 !important;
-    box-shadow: 0 0 0 2px rgba(224,93,56,0.25) !important;
-}
-
-/* slider track */
-[data-testid="stSlider"] [data-baseweb="slider"] [role="slider"] {
-    background-color: #e05d38 !important;
-}
-[data-testid="stSlider"] [data-baseweb="slider"] div[style*="background"] {
-    background-color: #e05d38 !important;
-}
-
-/* ── Buttons ─────────────────────────────────────────────────────── */
-.stButton > button {
-    background-color: #e05d38 !important;
-    color: #ffffff !important;
-    border: none !important;
-    border-radius: 8px !important;
-    font-family: 'Space Grotesk', sans-serif !important;
-    font-weight: 600 !important;
-    font-size: 14px !important;
-    padding: 0.55rem 1.4rem !important;
-    transition: background-color 0.15s ease, transform 0.1s ease !important;
-}
-.stButton > button:hover {
-    background-color: #c44e2a !important;
-    transform: translateY(-1px) !important;
-}
-.stButton > button:active {
-    transform: translateY(0px) !important;
-    background-color: #b04425 !important;
-}
-
-/* download buttons same style */
-[data-testid="stDownloadButton"] > button {
-    background-color: #e05d38 !important;
-    color: #ffffff !important;
-    border: none !important;
-    border-radius: 8px !important;
-    font-family: 'Space Grotesk', sans-serif !important;
-    font-weight: 600 !important;
-    font-size: 13px !important;
-    transition: background-color 0.15s ease !important;
-}
-[data-testid="stDownloadButton"] > button:hover {
-    background-color: #c44e2a !important;
-}
-
-/* ── Progress bar ────────────────────────────────────────────────── */
-[data-testid="stProgressBar"] > div > div {
-    background-color: #e05d38 !important;
-}
-[data-testid="stProgressBar"] > div {
-    background-color: #3d4354 !important;
-    border-radius: 999px !important;
-}
-
-/* ── Tabs ────────────────────────────────────────────────────────── */
-[data-testid="stTabs"] [data-baseweb="tab-list"] {
-    background-color: #2a3040 !important;
-    border-radius: 10px !important;
-    padding: 4px !important;
-    border: 1px solid #3d4354 !important;
-    gap: 2px !important;
-}
-[data-testid="stTabs"] [data-baseweb="tab"] {
-    background-color: transparent !important;
-    color: #a3a3a3 !important;
-    border-radius: 8px !important;
-    font-family: 'Space Grotesk', sans-serif !important;
-    font-weight: 500 !important;
-    font-size: 14px !important;
-    padding: 0.45rem 1.2rem !important;
-    border: none !important;
-    transition: all 0.15s ease !important;
-}
-[data-testid="stTabs"] [aria-selected="true"] {
-    background-color: #e05d38 !important;
-    color: #ffffff !important;
-}
-[data-testid="stTabs"] [data-baseweb="tab"]:hover:not([aria-selected="true"]) {
-    color: #e5e5e5 !important;
-    background-color: #3d4354 !important;
-}
-
-/* ── Dataframe / Table ───────────────────────────────────────────── */
-[data-testid="stDataFrame"] {
-    border: 1px solid #3d4354 !important;
-    border-radius: 10px !important;
-    overflow: hidden !important;
-}
-[data-testid="stDataFrame"] table {
-    background-color: #2a3040 !important;
-}
-[data-testid="stDataFrame"] th {
-    background-color: #1c2433 !important;
-    color: #a3a3a3 !important;
-    font-family: 'Space Grotesk', sans-serif !important;
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.06em !important;
-}
-[data-testid="stDataFrame"] td {
-    color: #e5e5e5 !important;
-    border-color: #3d4354 !important;
-}
-
-/* ── Expander ────────────────────────────────────────────────────── */
-[data-testid="stExpander"] {
-    background-color: #2a3040 !important;
-    border: 1px solid #3d4354 !important;
-    border-radius: 10px !important;
-}
-[data-testid="stExpander"] summary {
-    color: #e5e5e5 !important;
-    font-family: 'Space Grotesk', sans-serif !important;
-    font-weight: 500 !important;
-}
-
-/* ── Alerts ──────────────────────────────────────────────────────── */
-[data-testid="stAlert"] {
-    border-radius: 10px !important;
-    border-left-width: 4px !important;
-}
-
-/* ── Metric ──────────────────────────────────────────────────────── */
-[data-testid="stMetric"] {
-    background-color: #2a3040;
-    border: 1px solid #3d4354;
-    border-radius: 12px;
-    padding: 1rem 1.2rem;
-}
-[data-testid="stMetricLabel"] { color: #a3a3a3 !important; font-size: 13px !important; }
-[data-testid="stMetricValue"] { color: #e5e5e5 !important; font-family: 'Space Grotesk', sans-serif !important; font-size: 28px !important; font-weight: 700 !important; }
-
-/* ── Spinner ─────────────────────────────────────────────────────── */
-[data-testid="stSpinner"] { color: #e05d38 !important; }
-
-/* ── Custom card helpers ─────────────────────────────────────────── */
-.tangerine-hero {
-    background: linear-gradient(135deg, #2a3040 0%, #1c2433 100%);
-    border: 1px solid #3d4354;
-    border-radius: 16px;
-    padding: 2rem 2.4rem;
-    margin-bottom: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-.tangerine-hero-left h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: #e5e5e5;
-    margin: 0 0 0.2rem;
-}
-.tangerine-hero-left p {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    color: #a3a3a3;
-    margin: 0;
-}
-.tangerine-hero-badge {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background-color: rgba(224,93,56,0.15);
-    border: 1px solid rgba(224,93,56,0.35);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    color: #e05d38;
-}
-.stat-card {
-    background-color: #2a3040;
-    border: 1px solid #3d4354;
-    border-radius: 12px;
-    padding: 1.2rem 1.4rem;
-    text-align: center;
-}
-.stat-card .stat-value {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: #e05d38;
-    line-height: 1.1;
-}
-.stat-card .stat-label {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    color: #a3a3a3;
-    margin-top: 4px;
-}
-.stat-card .stat-icon {
-    font-size: 1.5rem;
-    margin-bottom: 6px;
-}
-.section-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 18px;
-    font-weight: 600;
-    color: #e5e5e5;
-    margin-bottom: 1rem;
-}
-.badge {
-    display: inline-block;
-    border-radius: 999px;
-    padding: 3px 10px;
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-}
-.badge-green  { background: rgba(34,197,94,0.15);  border: 1px solid rgba(34,197,94,0.4);  color: #22c55e; }
-.badge-orange { background: rgba(224,93,56,0.15);  border: 1px solid rgba(224,93,56,0.4);  color: #e05d38; }
-.badge-blue   { background: rgba(134,167,200,0.15); border: 1px solid rgba(134,167,200,0.4); color: #86a7c8; }
-.badge-amber  { background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.4);  color: #f59e0b; }
-.badge-muted  { background: rgba(163,163,163,0.1); border: 1px solid rgba(163,163,163,0.3); color: #a3a3a3; }
-
-.log-box {
-    background-color: #1c2433;
-    border: 1px solid #3d4354;
-    border-radius: 10px;
-    padding: 1rem 1.2rem;
-    font-family: 'DM Sans', monospace;
-    font-size: 13px;
-    color: #a3a3a3;
-    min-height: 260px;
-    max-height: 400px;
-    overflow-y: auto;
-    white-space: pre-wrap;
-    line-height: 1.7;
-}
-.log-line-ok   { color: #22c55e; }
-.log-line-err  { color: #ef4444; }
-.log-line-info { color: #86a7c8; }
-
-.turn-doctor {
-    background-color: rgba(134,167,200,0.1);
-    border-left: 3px solid #86a7c8;
-    border-radius: 0 8px 8px 0;
-    padding: 0.7rem 1rem;
-    margin-bottom: 0.6rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-}
-.turn-doctor .speaker-label {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    color: #86a7c8;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 4px;
-}
-.turn-patient {
-    background-color: rgba(224,93,56,0.08);
-    border-left: 3px solid #e05d38;
-    border-radius: 0 8px 8px 0;
-    padding: 0.7rem 1rem;
-    margin-bottom: 0.6rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-}
-.turn-patient .speaker-label {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    color: #e05d38;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 4px;
-}
-
-.meta-card {
-    background-color: #2a3040;
-    border: 1px solid #3d4354;
-    border-radius: 12px;
-    padding: 1rem 1.2rem;
-    margin-bottom: 0.8rem;
-}
-.meta-card .meta-row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.4rem;
-}
-.meta-card .meta-key {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 12px;
-    color: #a3a3a3;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-.meta-card .meta-val {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    color: #e5e5e5;
-    text-align: right;
-}
-
-.sidebar-info-box {
-    background-color: #1c2433;
-    border: 1px solid #3d4354;
-    border-radius: 10px;
-    padding: 0.8rem 1rem;
-    margin-top: 0.5rem;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    color: #a3a3a3;
-}
-.sidebar-info-box .info-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 3px 0;
-}
-.sidebar-info-box .info-val {
-    color: #86a7c8;
-    font-weight: 500;
-}
-
-.divider {
-    border: none;
-    border-top: 1px solid #3d4354;
-    margin: 1rem 0;
-}
-
-/* bar chart placeholder */
-.bar-wrap { margin-bottom: 6px; }
-.bar-label {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    color: #a3a3a3;
-    margin-bottom: 2px;
-    display: flex;
-    justify-content: space-between;
-}
-.bar-track {
-    background-color: #3d4354;
-    border-radius: 999px;
-    height: 10px;
-    overflow: hidden;
-}
-.bar-fill {
-    background-color: #e05d38;
-    height: 10px;
-    border-radius: 999px;
-}
-</style>
-""", unsafe_allow_html=True)
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
-def _load_all_batches():
-    """Return list of (path, data) for all batch JSON files."""
-    files = sorted(OUTPUT_DIR.glob("batch_*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+def html(markup: str):
+    """Render raw HTML. Lines are left-stripped so Markdown never reads
+    indented HTML as a code block."""
+    st.markdown("\n".join(line.strip() for line in markup.splitlines()), unsafe_allow_html=True)
+
+
+def load_css():
+    css = (ROOT / "styles.css").read_text()
+    # Minify to one line: a blank line would end Markdown's HTML block and
+    # dump the rest of the CSS onto the page as text.
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css).strip()
+    st.markdown(
+        '<link rel="preconnect" href="https://fonts.googleapis.com">'
+        '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+        '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&'
+        'family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">'
+        f"<style>{css}</style>",
+        unsafe_allow_html=True,
+    )
+
+
+@st.cache_data(ttl=60)
+def load_all_batches():
+    """Return list of (path_str, data) for all batch JSON files, newest first."""
     results = []
-    for jf in files:
+    for jf in OUTPUT_DIR.glob("batch_*.json"):
         try:
             with open(jf) as f:
-                results.append((jf, json.load(f)))
+                results.append((str(jf), json.load(f)))
         except Exception:
             pass
+    # Sort by the date saved inside each batch, not the file's timestamp:
+    # on Vercel every file gets the same timestamp, so that order is random.
+    results.sort(key=lambda r: (r[1].get("generated_at", ""), r[0]), reverse=True)
     return results
 
-def _total_conversations(batches):
-    return sum(d.get("total_conversations", 0) for _, d in batches)
+
+def nice_date(iso: str) -> str:
+    try:
+        return datetime.fromisoformat(iso[:19]).strftime("%b %-d, %Y")
+    except Exception:
+        return iso[:10]
 
 
-# ── Sidebar ────────────────────────────────────────────────────────────────────
-api_key = os.environ.get("ANTHROPIC_API_KEY", "")
+def initials(name: str) -> str:
+    parts = [p for p in name.replace("Dr.", "").replace("Dra.", "").split() if p]
+    return "".join(p[0] for p in parts[:2]).upper() or "?"
 
-with st.sidebar:
-    st.markdown("""
-    <div style="font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;
-                color:#e5e5e5;padding:0.6rem 0 1rem;">
-        ⚕ SHP Config
-    </div>
-    """, unsafe_allow_html=True)
 
-    if api_key:
-        st.markdown('<span class="badge badge-green">✓ API Key Loaded</span>', unsafe_allow_html=True)
-    else:
-        # Demo mode: no key means a public read-only demo. Browse + Analytics
-        # show the saved sample datasets; generation is switched off so
-        # visitors can't spend API credits.
-        st.markdown('<span class="badge badge-green">◉ Live Demo</span>', unsafe_allow_html=True)
-        st.caption("Showing sample datasets. Generation is turned off in this public demo.")
+def chat_html(turns) -> str:
+    out = ['<div class="chat">']
+    for i, t in enumerate(turns):
+        role = "doctor" if t.get("role") == "doctor" else "patient"
+        speaker = escape(t.get("speaker", role.title()))
+        text = escape(t.get("text", ""))
+        delay = min(i, 8) * 45
+        out.append(
+            f'<div class="msg {role} rise" style="--d:{delay}ms">'
+            f'<div class="avatar">{initials(t.get("speaker", role))}</div>'
+            f'<div class="bubble"><span class="who">{speaker}</span>{text}</div></div>'
+        )
+    out.append("</div>")
+    return "".join(out)
 
-    st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
-    st.markdown('<p class="sidebar-section-title">Batch Configuration</p>', unsafe_allow_html=True)
 
-    st.caption("Configure the batch in the Generate tab.")
+def bars_html(counts, dim=False, limit=None) -> str:
+    items = list(counts.items())[:limit] if limit else list(counts.items())
+    top = max((c for _, c in items), default=1)
+    rows = []
+    for i, (label, c) in enumerate(items):
+        rows.append(
+            f'<div class="bar"><div class="bar-top"><span>{escape(str(label))}</span>'
+            f'<span class="num">{c}</span></div><div class="track">'
+            f'<div class="fill{" dim" if dim else ""}" style="width:{c / top * 100:.1f}%;animation-delay:{i * 40}ms"></div>'
+            f"</div></div>"
+        )
+    return "".join(rows)
 
-    st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
-    st.markdown('<p class="sidebar-section-title">Model Info</p>', unsafe_allow_html=True)
-    st.markdown("""
-    <div class="sidebar-info-box">
-        <div class="info-row"><span>Model</span><span class="info-val">claude-sonnet-4</span></div>
-        <div class="info-row"><span>Max Tokens</span><span class="info-val">2,000</span></div>
-        <div class="info-row"><span>Min Turns</span><span class="info-val">12–20</span></div>
-        <div class="info-row"><span>Output</span><span class="info-val">JSON + CSV</span></div>
-    </div>
-    """, unsafe_allow_html=True)
 
-    st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
-    st.markdown("""
-    <div style="font-family:'DM Sans',sans-serif;font-size:11px;color:#a3a3a3;text-align:center;padding-top:0.5rem;">
-        Built by Drevon Bullock<br>© 2026
-    </div>
-    """, unsafe_allow_html=True)
+def quality_tag(conv) -> str:
+    q = conv.get("quality_score")
+    if q == "pass":
+        return '<span class="tag ok">Passed check</span>'
+    if q == "flag":
+        return '<span class="tag accent">Flagged</span>'
+    return '<span class="tag">Made before checks were added</span>'
 
-# ── Hero Header ────────────────────────────────────────────────────────────────
-batches = _load_all_batches()
-total_convos = _total_conversations(batches)
-total_batches = len(batches)
-num_conditions = len(CONDITIONS)
-num_languages = 6
 
-st.markdown(f"""
-<div class="tangerine-hero">
-    <div class="tangerine-hero-left">
-        <h1>Synthetic Health Pipeline</h1>
-        <p>Doctor-Patient Conversation Generator for AI Training — built by Drevon Bullock</p>
-    </div>
-    <div class="tangerine-hero-badge">
-        ⚕ Production Ready
-    </div>
+# ── Data ───────────────────────────────────────────────────────────────────────
+load_css()
+batches = load_all_batches()
+all_convs = [c for _, d in batches for c in d.get("conversations", [])]
+total_convos = len(all_convs)
+avg_turns = (sum(c.get("turn_count", 0) for c in all_convs) / total_convos) if total_convos else 0
+
+# ── Top bar + hero ─────────────────────────────────────────────────────────────
+PULSE_SVG = (
+    '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">'
+    '<rect x="0.5" y="0.5" width="25" height="25" rx="7.5" fill="rgba(226,100,63,0.12)" stroke="rgba(226,100,63,0.4)"/>'
+    '<path d="M5 13.5h4l2-5 3.2 9 2.2-6 1.1 2H21" stroke="#e2643f" stroke-width="1.7" '
+    'stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
+
+status = "Live demo" if DEMO else "Generator online"
+
+# The example visit used in the hero card and the Overview preview.
+sample = next(
+    (c for c in all_convs if c["metadata"].get("condition") == "Migraine" and c["metadata"].get("language") == "English"),
+    all_convs[0] if all_convs else None,
+)
+
+
+def file_card(conv) -> str:
+    if not conv:
+        return ""
+    m = conv["metadata"]
+    first_line = escape(conv["turns"][0]["text"][:34].rsplit(" ", 1)[0] + "…") if conv.get("turns") else ""
+    check = {"pass": "passed", "flag": "flagged"}.get(conv.get("quality_score"), "not checked")
+    body = (
+        '{<br>'
+        f'&#160;&#160;<span class="k">"patient"</span>: <span class="s">"{escape(m["patient_name"])}"</span>,<br>'
+        f'&#160;&#160;<span class="k">"age"</span>: <span class="n">{m["age"]}</span>,<br>'
+        f'&#160;&#160;<span class="k">"condition"</span>: <span class="s">"{escape(m["condition"])}"</span>,<br>'
+        f'&#160;&#160;<span class="k">"language"</span>: <span class="s">"{escape(m["language"])}"</span>,<br>'
+        f'&#160;&#160;<span class="k">"lines"</span>: <span class="n">{conv["turn_count"]}</span>,<br>'
+        f'&#160;&#160;<span class="k">"first_line"</span>: <span class="s">"{first_line}"</span>,<br>'
+        f'&#160;&#160;<span class="k">"check"</span>: <span class="ok">"{check}"</span><br>'
+        '}'
+    )
+    return (
+        '<div class="file-stack rise" style="--d:340ms" aria-hidden="true">'
+        '<div class="file back2"></div><div class="file back"></div>'
+        '<div class="file"><div class="file-bar">'
+        f'<span class="name">patient_{escape(str(m.get("patient_id", "")))}.json</span>'
+        '<span class="dots"><i></i><i></i><i></i></span></div>'
+        f'<div class="code">{body}</div></div></div>'
+    )
+
+
+html(f"""
+<nav class="topbar rise">
+  <div class="brand">{PULSE_SVG}<span>Synthetic Health Pipeline</span></div>
+  <div class="topbar-right">
+    <span class="status"><i></i>{status}</span>
+  </div>
+</nav>
+<div class="hero-wrap">
+<section class="hero">
+  <p class="eyebrow rise" style="--d:60ms">Training data for medical AI</p>
+  <h1 class="rise" style="--d:120ms">Real-sounding doctor visits, <em>made by AI</em>, so other AI can learn from them.</h1>
+  <p class="lede rise" style="--d:200ms">Pick a health problem and a language. It makes up a patient, writes the whole visit
+  between the doctor and the patient, checks it, and saves it as files that are ready to use.
+  No real patient data, ever.</p>
+</section>
+{file_card(next((c for c in all_convs if c.get('quality_score') == 'pass'), sample))}
 </div>
-""", unsafe_allow_html=True)
+<div class="stats rise" style="--d:280ms">
+  <div class="stat"><span class="num">{total_convos:,}</span><span class="lbl">doctor visits made so far</span></div>
+  <div class="stat"><span class="num">{len(CONDITIONS)}</span><span class="lbl">health conditions</span></div>
+  <div class="stat"><span class="num">{len(LANGUAGES)}</span><span class="lbl">languages</span></div>
+  <div class="stat"><span class="num">{avg_turns:.1f}</span><span class="lbl">lines of talk per visit</span></div>
+</div>
+""")
 
-# ── Stat Cards Row ─────────────────────────────────────────────────────────────
-sc1, sc2, sc3, sc4 = st.columns(4)
-with sc1:
-    st.markdown(f"""
-    <div class="stat-card">
-        <div class="stat-icon">💬</div>
-        <div class="stat-value">{total_convos:,}</div>
-        <div class="stat-label">Total Generated</div>
-    </div>""", unsafe_allow_html=True)
-with sc2:
-    st.markdown(f"""
-    <div class="stat-card">
-        <div class="stat-icon">📦</div>
-        <div class="stat-value">{total_batches}</div>
-        <div class="stat-label">Batches Run</div>
-    </div>""", unsafe_allow_html=True)
-with sc3:
-    st.markdown(f"""
-    <div class="stat-card">
-        <div class="stat-icon">🏥</div>
-        <div class="stat-value">{num_conditions}</div>
-        <div class="stat-label">Conditions Available</div>
-    </div>""", unsafe_allow_html=True)
-with sc4:
-    st.markdown(f"""
-    <div class="stat-card">
-        <div class="stat-icon">🌐</div>
-        <div class="stat-value">{num_languages}</div>
-        <div class="stat-label">Languages</div>
-    </div>""", unsafe_allow_html=True)
-
-st.markdown("<div style='height:1.5rem'></div>", unsafe_allow_html=True)
-
-# ── Tabs ───────────────────────────────────────────────────────────────────────
-tab_gen, tab_browse, tab_analytics = st.tabs(["⚡ Generate", "🗂 Browse Datasets", "📊 Analytics"])
+tab_gen, tab_overview, tab_browse, tab_analytics = st.tabs(
+    ["Make new visits", "Overview", "Read the visits", "The numbers"]
+)
 
 # ══════════════════════════════════════════════════════════════════════════════
-# TAB 1 — GENERATE
+# TAB: OVERVIEW
+# ══════════════════════════════════════════════════════════════════════════════
+with tab_overview:
+    html("""
+    <p class="h2">What it does</p>
+    <p class="sub">Four steps, start to finish. You can run one visit or a thousand.</p>
+    <div class="steps">
+      <div class="step rise" style="--d:0ms"><span class="idx">01</span>
+        <h4>Makes up a patient</h4>
+        <p>Name, age, health problem, medicines, blood pressure. Nobody real.</p></div>
+      <div class="step rise" style="--d:80ms"><span class="idx">02</span>
+        <h4>Writes the visit</h4>
+        <p>Claude writes 15 to 20 lines of talk between the doctor and the patient.</p></div>
+      <div class="step rise" style="--d:160ms"><span class="idx">03</span>
+        <h4>Checks the work</h4>
+        <p>Every visit is checked: long enough, both people talk, and the doctor's notes are complete.</p></div>
+      <div class="step rise" style="--d:240ms"><span class="idx">04</span>
+        <h4>Saves the files</h4>
+        <p>One file built for training AI, and one spreadsheet a person can read.</p></div>
+    </div>
+    <div class="spacer"></div>
+    """)
+
+    left, right = st.columns([1, 1.25], gap="large")
+    with left:
+        html("""
+        <div class="why">
+          <div class="h2" style="margin-bottom:0.9rem">Why it matters</div>
+          <p>Medical AI needs a lot of doctor visits to learn how to talk with patients.
+          <strong>Real visits are private</strong>, so they're hard to get and risky to use.</p>
+          <p>These visits are made up from scratch. They sound real, follow how doctors actually work,
+          and come out in English, Spanish, French, Mandarin or Portuguese.</p>
+          <p>So a team can get <strong>hundreds of clean, safe examples overnight</strong>
+          instead of waiting months for real ones.</p>
+          <p class="label" style="margin-top:1.6rem">Built with</p>
+          <div class="stack">
+            <span class="chip">Claude by Anthropic</span><span class="chip">Python</span>
+            <span class="chip">Streamlit</span><span class="chip">Pandas</span><span class="chip">Vercel</span>
+          </div>
+        </div>
+        """)
+    with right:
+        if sample:
+            m = sample["metadata"]
+            html(f"""
+            <p class="label">A real example from the data · {escape(m['patient_name'])}, {m['age']}, {escape(m['condition'])}</p>
+            <div class="chat-preview">{chat_html(sample.get('turns', [])[:4])}</div>
+            <p class="more">That's 4 of {sample.get('turn_count', 0)} lines. Open <b>Read the visits</b> to see every one in full.</p>
+            """)
+
+# ══════════════════════════════════════════════════════════════════════════════
+# TAB: READ THE VISITS
+# ══════════════════════════════════════════════════════════════════════════════
+with tab_browse:
+    if not batches:
+        html('<div class="notice"><p><strong>No visits yet.</strong> Make a batch in the "Make new visits" tab and it will show up here.</p></div>')
+    else:
+        html("""
+        <p class="h2">Read the visits</p>
+        <p class="sub">Pick a batch, then pick a visit. The patient's chart is on the left, the full conversation on the right.</p>
+        """)
+        b1, b2 = st.columns([1, 1.25], gap="large")
+        with b1:
+            batch_labels = []
+            for _, d in batches:
+                langs = sorted({c["metadata"].get("language", "English") for c in d.get("conversations", [])})
+                batch_labels.append(
+                    f"{nice_date(d.get('generated_at', ''))} · {d.get('total_conversations', 0)} visits · {', '.join(langs)}"
+                )
+            chosen_idx = st.selectbox("Batch", range(len(batch_labels)), format_func=lambda i: batch_labels[i])
+            chosen_path, chosen_data = batches[chosen_idx]
+            chosen_path = Path(chosen_path)
+            conversations = chosen_data.get("conversations", [])
+        with b2:
+            conv_labels = [
+                f"{c['metadata']['patient_name']} · {c['metadata']['condition']} · {c['turn_count']} lines"
+                for c in conversations
+            ]
+            sel_idx = st.selectbox("Visit", range(len(conv_labels)), format_func=lambda i: conv_labels[i])
+
+        conv = conversations[sel_idx]
+        meta = conv["metadata"]
+        vitals = meta.get("vitals", {})
+        summary = conv.get("clinical_summary", {}) or {}
+        meds = ", ".join(meta.get("current_medications", [])) or "None"
+
+        html(f"""
+        <div class="tags">
+          <span class="tag accent">{escape(meta.get('condition', ''))}</span>
+          <span class="tag">{escape(meta.get('visit_type', ''))}</span>
+          <span class="tag">{escape(meta.get('language', 'English'))}</span>
+          <span class="tag">{conv['turn_count']} lines</span>
+          {quality_tag(conv)}
+        </div>
+        """)
+        if conv.get("quality_score") == "flag" and conv.get("quality_notes"):
+            notes = "".join(f"<li>{escape(n)}</li>" for n in conv["quality_notes"])
+            html(f'<div class="notice"><p><strong>Why this one was flagged</strong></p><ul>{notes}</ul></div>')
+
+        c_left, c_right = st.columns([1, 1.25], gap="large")
+        with c_left:
+            def vrow(k, v):
+                return f'<div class="row"><span class="k">{k}</span><span class="v num">{escape(str(v))}</span></div>'
+
+            summary_html = ""
+            for key, label in (("assessment", "What the doctor found"), ("plan", "The plan"), ("follow_up", "Next visit")):
+                if summary.get(key):
+                    summary_html += f'<span class="k">{label}</span><p>{escape(summary[key])}</p>'
+
+            html(f"""
+            <div class="chart rise">
+              <div class="chart-head">
+                <div class="avatar">{initials(meta.get('patient_name', ''))}</div>
+                <div><div class="chart-name">{escape(meta.get('patient_name', ''))}</div>
+                <div class="chart-meta">{meta.get('age', '')} years old · {escape(meta.get('gender', ''))}</div></div>
+              </div>
+              <div class="row"><span class="k">Came in for</span><span class="v">{escape(meta.get('chief_complaint', ''))}</span></div>
+              <div class="row"><span class="k">Medicines</span><span class="v">{escape(meds)}</span></div>
+              <div class="row"><span class="k">Allergies</span><span class="v">{escape(str(meta.get('allergies', '')))}</span></div>
+              <div class="row"><span class="k">Doctor</span><span class="v">{escape(meta.get('doctor', ''))}, {escape(meta.get('specialty', ''))}</span></div>
+              <p class="chart-section">Vitals</p>
+              {vrow("Blood pressure", vitals.get('blood_pressure', 'Not recorded'))}
+              {vrow("Heart rate", vitals.get('heart_rate', 'Not recorded'))}
+              {vrow("Temperature", vitals.get('temperature', 'Not recorded'))}
+              {vrow("BMI", vitals.get('bmi', 'Not recorded'))}
+              {f'<div class="summary">{summary_html}</div>' if summary_html else ''}
+            </div>
+            """)
+            st.markdown("<div style='height:1rem'></div>", unsafe_allow_html=True)
+            d1, d2 = st.columns(2)
+            with open(chosen_path, "rb") as f:
+                d1.download_button("Download JSON", f.read(), file_name=chosen_path.name,
+                                   mime="application/json", use_container_width=True, key="browse_dl_json")
+            csv_path = OUTPUT_DIR / chosen_path.name.replace(".json", ".csv")
+            if csv_path.exists():
+                with open(csv_path, "rb") as f:
+                    d2.download_button("Download CSV", f.read(), file_name=csv_path.name,
+                                       mime="text/csv", use_container_width=True, key="browse_dl_csv")
+        with c_right:
+            html(chat_html(conv.get("turns", [])))
+
+# ══════════════════════════════════════════════════════════════════════════════
+# TAB: THE NUMBERS
+# ══════════════════════════════════════════════════════════════════════════════
+with tab_analytics:
+    if not all_convs:
+        html('<div class="notice"><p><strong>No numbers yet.</strong> Make a batch and the charts fill in here.</p></div>')
+    else:
+        rows = []
+        for _, d in batches:
+            for c in d.get("conversations", []):
+                m = c.get("metadata", {})
+                rows.append({
+                    "Batch": d.get("batch_id", ""),
+                    "Patient": m.get("patient_name", ""),
+                    "Condition": m.get("condition", ""),
+                    "Language": m.get("language", "English"),
+                    "Age": m.get("age", 0),
+                    "Gender": m.get("gender", ""),
+                    "Visit type": m.get("visit_type", ""),
+                    "Lines": c.get("turn_count", 0),
+                    "Doctor": m.get("doctor", ""),
+                    "Check": {"pass": "Passed", "flag": "Flagged"}.get(c.get("quality_score"), "Not checked"),
+                })
+        df = pd.DataFrame(rows)
+        checked = df[df["Check"] != "Not checked"]
+        passed = (checked["Check"] == "Passed").sum()
+        women = (df["Gender"] == "Female").sum()
+        men = (df["Gender"] == "Male").sum()
+
+        html(f"""
+        <p class="h2">The numbers</p>
+        <p class="sub">Everything below is counted from the {len(df)} visits in this demo.</p>
+        <div class="kpis">
+          <div class="kpi rise"><div class="num">{len(df)}</div><div class="lbl">doctor visits</div></div>
+          <div class="kpi rise" style="--d:60ms"><div class="num">{passed}<small> / {len(checked)}</small></div><div class="lbl">passed the quality check</div></div>
+          <div class="kpi rise" style="--d:120ms"><div class="num">{df['Lines'].mean():.1f}</div><div class="lbl">lines of talk per visit</div></div>
+          <div class="kpi rise" style="--d:180ms"><div class="num">{df['Age'].min()}<small> to </small>{df['Age'].max()}</div><div class="lbl">patient ages</div></div>
+        </div>
+        """)
+
+        a1, a2 = st.columns([1.15, 1], gap="medium")
+        with a1:
+            html(f'<div class="panel"><h5>Health conditions</h5>{bars_html(df["Condition"].value_counts(), limit=10)}</div>')
+            turn_counts = df["Lines"].value_counts().sort_index()
+            top = turn_counts.max()
+            cols = "".join(
+                f'<div class="col"><span class="c">{cnt}</span>'
+                f'<div class="b" style="height:{cnt / top * 78:.0f}%;animation-delay:{i * 50}ms"></div>'
+                f'<span class="x">{lines}</span></div>'
+                for i, (lines, cnt) in enumerate(turn_counts.items())
+            )
+            html(f'<div class="panel"><h5>How long each visit runs</h5><div class="histo">{cols}</div>'
+                 f'<p class="label" style="text-align:center;margin:0.8rem 0 0">lines of talk per visit</p></div>')
+        with a2:
+            html(f'<div class="panel"><h5>Kinds of visits</h5>{bars_html(df["Visit type"].value_counts(), dim=True)}</div>')
+            ages = pd.cut(df["Age"], bins=[0, 29, 44, 64, 200], labels=["Under 30", "30 to 44", "45 to 64", "65 and up"])
+            html(f'<div class="panel"><h5>Age groups</h5>{bars_html(ages.value_counts().reindex(ages.cat.categories), dim=True)}</div>')
+            langs = df["Language"].value_counts()
+            lang_rows = "".join(
+                f'<div class="legend" style="margin-bottom:6px"><span>{escape(l)}</span><b>{n}</b></div>' for l, n in langs.items()
+            )
+            html(f"""
+            <div class="panel"><h5>Patients</h5>
+              <div class="legend"><span>Women <b>{women}</b></span><span>Men <b>{men}</b></span></div>
+              <div class="split-bar"><span style="flex:{women}"></span><span style="flex:{men}"></span></div>
+              <p class="label" style="margin-top:1.1rem">Languages</p>{lang_rows}
+            </div>
+            """)
+
+        html('<p class="h2" style="margin-top:1rem">Every visit</p><p class="sub">The full list. Click a column to sort.</p>')
+        st.dataframe(
+            df[["Patient", "Condition", "Visit type", "Language", "Age", "Gender", "Lines", "Doctor", "Check"]],
+            use_container_width=True, hide_index=True, height=420,
+        )
+
+# ══════════════════════════════════════════════════════════════════════════════
+# TAB: MAKE NEW VISITS
 # ══════════════════════════════════════════════════════════════════════════════
 with tab_gen:
+    if DEMO:
+        html("""
+        <div class="notice"><p><strong>This part is turned off in the public demo.</strong>
+        Making new visits uses a paid AI account, so it only runs on my own machine.
+        Below is everything you'd set for a batch.</p></div>
+        """)
+
     col_cfg, col_log = st.columns([1, 1], gap="large")
 
     with col_cfg:
-        st.markdown('<div class="section-title">Batch Settings</div>', unsafe_allow_html=True)
+        html('<p class="h2" style="font-size:18px">Batch settings</p>')
 
         tab_condition_options = ["Random (all conditions)"] + sorted(CONDITIONS)
-        tab_condition = st.selectbox("Condition", tab_condition_options, key="tab_condition")
+        tab_condition = st.selectbox("Health condition", tab_condition_options, key="tab_condition", disabled=DEMO)
         condition = None if tab_condition == "Random (all conditions)" else tab_condition
 
-        tab_language = st.selectbox(
-            "Language",
-            ["English", "Spanish", "French", "Mandarin", "Portuguese"],
-            key="tab_language",
-        )
+        tab_language = st.selectbox("Language", LANGUAGES, key="tab_language", disabled=DEMO)
 
         n = st.number_input(
-            "Conversations to Generate",
-            min_value=1,
-            max_value=1000,
-            value=50,
-            step=1,
-            help="Number of doctor-patient conversations to generate in this batch (1–1000)",
+            "How many visits", min_value=1, max_value=1000, value=50, step=1, disabled=DEMO,
+            help="Number of doctor-patient conversations to generate in this batch (1 to 1000)",
         )
+        tab_workers = st.slider("Run at the same time", min_value=1, max_value=10, value=3, key="tab_workers", disabled=DEMO)
 
-        tab_workers = st.slider("Parallel Workers", min_value=1, max_value=10, value=3, key="tab_workers")
-
-        st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
-        st.markdown('<div class="section-title">Client Spec</div>', unsafe_allow_html=True)
-
-        spec_client = st.text_input("Client Name", placeholder="e.g. Jen Guggenheim", key="spec_client")
-        spec_org    = st.text_input("Organization", placeholder="e.g. C8C.ai", key="spec_org")
+        html('<p class="h2" style="font-size:18px;margin-top:1.4rem">Who it\'s for</p>')
+        spec_client = st.text_input("Client name", placeholder="e.g. Jordan Reyes", key="spec_client", disabled=DEMO)
+        spec_org = st.text_input("Organization", placeholder="e.g. your company", key="spec_org", disabled=DEMO)
         spec_use_case = st.selectbox(
-            "Intended Use Case",
+            "What it's for",
             ["AI Model Training", "Benchmarking", "Research", "Software Testing", "Other"],
-            key="spec_use_case",
+            key="spec_use_case", disabled=DEMO,
         )
         spec_turn_length = st.selectbox(
-            "Desired Turn Length",
+            "Visit length",
             ["Standard (12–16 turns)", "Short (8–12 turns)", "Long (16–20 turns)"],
-            key="spec_turn_length",
+            key="spec_turn_length", disabled=DEMO,
         )
         _turn_range_map = {
-            "Short (8–12 turns)":    "8–12",
+            "Short (8–12 turns)": "8–12",
             "Standard (12–16 turns)": "12–16",
-            "Long (16–20 turns)":    "16–20",
+            "Long (16–20 turns)": "16–20",
         }
 
         age_col1, age_col2 = st.columns(2)
-        spec_age_min = age_col1.number_input("Min Age", min_value=0, max_value=120, value=18, step=1, key="spec_age_min")
-        spec_age_max = age_col2.number_input("Max Age", min_value=0, max_value=120, value=80, step=1, key="spec_age_max")
+        spec_age_min = age_col1.number_input("Youngest patient", min_value=0, max_value=120, value=18, step=1, key="spec_age_min", disabled=DEMO)
+        spec_age_max = age_col2.number_input("Oldest patient", min_value=0, max_value=120, value=80, step=1, key="spec_age_max", disabled=DEMO)
 
-        spec_gender_mix = st.selectbox(
-            "Patient Gender Mix",
-            ["Mixed", "Male Only", "Female Only"],
-            key="spec_gender_mix",
-        )
+        spec_gender_mix = st.selectbox("Patients", ["Mixed", "Male Only", "Female Only"], key="spec_gender_mix", disabled=DEMO)
         spec_instructions = st.text_area(
-            "Special Instructions (optional)",
-            placeholder="e.g. Focus on post-surgical follow-ups, include cost concerns in every conversation…",
-            height=90,
-            key="spec_instructions",
+            "Anything else (optional)",
+            placeholder="e.g. Focus on follow-ups after surgery, have every patient worry about cost",
+            height=90, key="spec_instructions", disabled=DEMO,
         )
 
         spec = {
-            "client_name":        spec_client,
-            "organization":       spec_org,
-            "use_case":           spec_use_case,
-            "turn_length_label":  spec_turn_length,
-            "turn_range":         _turn_range_map[spec_turn_length],
-            "age_min":            int(spec_age_min),
-            "age_max":            int(spec_age_max),
-            "gender_mix":         spec_gender_mix,
+            "client_name": spec_client,
+            "organization": spec_org,
+            "use_case": spec_use_case,
+            "turn_length_label": spec_turn_length,
+            "turn_range": _turn_range_map[spec_turn_length],
+            "age_min": int(spec_age_min),
+            "age_max": int(spec_age_max),
+            "gender_mix": spec_gender_mix,
             "special_instructions": spec_instructions,
         }
 
         st.markdown("<div style='height:0.5rem'></div>", unsafe_allow_html=True)
-        run_clicked = st.button("▶  Run Batch", use_container_width=True, disabled=not api_key)
-        if not api_key:
-            st.caption("Generation is off in the public demo. Browse the sample datasets in the next tab.")
+        run_clicked = st.button("Make the batch", use_container_width=True, disabled=DEMO)
 
     with col_log:
-        st.markdown('<div class="section-title">Live Output Log</div>', unsafe_allow_html=True)
+        html('<p class="h2" style="font-size:18px">Live log</p>')
         log_placeholder = st.empty()
-        log_placeholder.markdown('<div class="log-box">Waiting for batch to start…</div>', unsafe_allow_html=True)
+        idle = "Turned off in the demo." if DEMO else "Waiting for a batch to start."
+        log_placeholder.markdown(f'<div class="log">{idle}</div>', unsafe_allow_html=True)
         progress_placeholder = st.empty()
 
     # ── Run logic ───────────────────────────────────────────────────────────
-    if run_clicked:
-        if not api_key:
-            st.error("Set ANTHROPIC_API_KEY in your .env file before running.")
-        else:
-            log_lines = []
+    if run_clicked and not DEMO:
+        log_lines = []
 
-            def _render_log(lines):
-                html_lines = []
-                for ln in lines[-30:]:
-                    if "✓" in ln or "complete" in ln.lower() or "done" in ln.lower():
-                        html_lines.append(f'<span class="log-line-ok">{ln}</span>')
-                    elif "error" in ln.lower() or "✗" in ln or "fail" in ln.lower():
-                        html_lines.append(f'<span class="log-line-err">{ln}</span>')
-                    else:
-                        html_lines.append(f'<span class="log-line-info">{ln}</span>')
-                body = "\n".join(html_lines) if html_lines else "Starting…"
-                log_placeholder.markdown(f'<div class="log-box">{body}</div>', unsafe_allow_html=True)
-
-            def progress_callback(done, total, message):
-                pct = int((done / total) * 100)
-                progress_placeholder.progress(pct)
-                log_lines.append(message)
-                _render_log(log_lines)
-
-            log_lines.append(f"⚡ Starting batch: {n} conversations | {tab_language} | {tab_condition}")
-            _render_log(log_lines)
-
-            with st.spinner(f"Generating {n} conversations…"):
-                result = run_batch(
-                    n=n,
-                    condition=condition,
-                    language=tab_language,
-                    progress_callback=progress_callback,
-                    max_workers=tab_workers,
-                    spec=spec,
-                )
-
-            progress_placeholder.progress(100)
-            log_lines.append(f"✓ Batch {result['batch_id']} complete — {result['generated']} generated, {result['errors']} errors")
-            _render_log(log_lines)
-
-            st.markdown("<div style='height:1rem'></div>", unsafe_allow_html=True)
-
-            # Result metrics
-            rm1, rm2, rm3, rm4, rm5, rm6 = st.columns(6)
-            rm1.metric("Generated", result["generated"])
-            rm2.metric("✓ Passed", result.get("passed", result["generated"]))
-            rm3.metric("⚠ Flagged", result.get("flagged", 0))
-            rm4.metric("Errors", result["errors"])
-            rm5.metric("Elapsed", f"{result['elapsed_seconds']}s")
-            rm6.metric("Avg/conv", f"{result['avg_seconds_per_conversation']}s")
-
-            st.markdown("<div style='height:0.6rem'></div>", unsafe_allow_html=True)
-
-            dl1, dl2 = st.columns(2)
-            with open(result["json_path"], "rb") as f:
-                dl1.download_button("Download JSON", f, file_name=Path(result["json_path"]).name,
-                                    mime="application/json", use_container_width=True, key="dl_json_gen")
-            with open(result["csv_path"], "rb") as f:
-                dl2.download_button("Download CSV", f, file_name=Path(result["csv_path"]).name,
-                                    mime="text/csv", use_container_width=True, key="dl_csv_gen")
-
-            if result.get("flag_log"):
-                with st.expander(f"⚠ Quality flags ({len(result['flag_log'])} conversations)"):
-                    st.json(result["flag_log"])
-
-            if result["error_log"]:
-                with st.expander(f"Error log ({len(result['error_log'])} errors)"):
-                    st.json(result["error_log"])
-
-# ══════════════════════════════════════════════════════════════════════════════
-# TAB 2 — BROWSE DATASETS
-# ══════════════════════════════════════════════════════════════════════════════
-with tab_browse:
-    batches = _load_all_batches()   # refresh
-
-    if not batches:
-        st.info("No batches generated yet. Run a batch in the Generate tab.")
-    else:
-        # Dataset selector
-        st.markdown('<div class="section-title">Select Dataset</div>', unsafe_allow_html=True)
-        batch_labels = []
-        for jf, d in batches:
-            ts = d.get("generated_at", "")[:19].replace("T", " ")
-            cnt = d.get("total_conversations", 0)
-            batch_labels.append(f"{jf.name}  —  {cnt} conversations  —  {ts}")
-
-        chosen_idx = st.selectbox("Batch", range(len(batch_labels)), format_func=lambda i: batch_labels[i], label_visibility="collapsed")
-        chosen_path, chosen_data = batches[chosen_idx]
-        conversations = chosen_data.get("conversations", [])
-
-        # Metadata badges
-        cond_set = set()
-        lang_set = set()
-        for c in conversations:
-            m = c.get("metadata", {})
-            if m.get("condition"):
-                cond_set.add(m["condition"])
-            if m.get("language"):
-                lang_set.add(m["language"])
-
-        badge_html = ""
-        badge_html += f'<span class="badge badge-orange">{len(conversations)} conversations</span> '
-        for l in sorted(lang_set):
-            badge_html += f'<span class="badge badge-blue">{l}</span> '
-        badge_html += f'<span class="badge badge-muted">{len(cond_set)} conditions</span> '
-
-        st.markdown(f"<div style='margin:0.6rem 0 1rem'>{badge_html}</div>", unsafe_allow_html=True)
-
-        # Download row
-        dl_a, dl_b = st.columns(2)
-        with open(chosen_path, "rb") as f:
-            dl_a.download_button("Download JSON", f, file_name=chosen_path.name,
-                                 mime="application/json", use_container_width=True, key="browse_dl_json")
-        csv_path = OUTPUT_DIR / chosen_path.name.replace(".json", ".csv")
-        if csv_path.exists():
-            with open(csv_path, "rb") as f:
-                dl_b.download_button("Download CSV", f, file_name=csv_path.name,
-                                     mime="text/csv", use_container_width=True, key="browse_dl_csv")
-
-        st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
-
-        # Conversation viewer
-        if conversations:
-            st.markdown('<div class="section-title">Conversation Viewer</div>', unsafe_allow_html=True)
-            conv_labels = [
-                f"{'⚠' if c.get('quality_score') == 'flag' else '✓'} {c['metadata']['patient_name']} — {c['metadata']['condition']} ({c['turn_count']} turns)"
-                for c in conversations
-            ]
-            sel_idx = st.selectbox("Select conversation", range(len(conv_labels)),
-                                   format_func=lambda i: conv_labels[i], label_visibility="collapsed")
-            conv = conversations[sel_idx]
-            meta = conv["metadata"]
-
-            # Meta badges
-            visit_badge = f'<span class="badge badge-blue">{meta.get("visit_type","")}</span>'
-            cond_badge  = f'<span class="badge badge-orange">{meta.get("condition","")}</span>'
-            lang_badge  = f'<span class="badge badge-muted">{meta.get("language","English")}</span>'
-            turns_badge = f'<span class="badge badge-green">{conv["turn_count"]} turns</span>'
-            if conv.get("quality_score") == "flag":
-                notes_tip = " | ".join(conv.get("quality_notes", []))
-                quality_badge = f'<span class="badge badge-amber" title="{notes_tip}">⚠ Flagged</span>'
-            else:
-                quality_badge = '<span class="badge badge-green">✓ Pass</span>'
-            st.markdown(f"<div style='margin-bottom:1rem'>{cond_badge} {visit_badge} {lang_badge} {turns_badge} {quality_badge}</div>",
-                        unsafe_allow_html=True)
-            if conv.get("quality_score") == "flag" and conv.get("quality_notes"):
-                notes_html = "".join(f"<li>{n}</li>" for n in conv["quality_notes"])
-                st.markdown(
-                    f'<div style="background:#3d2a00;border:1px solid #f59e0b;border-radius:6px;'
-                    f'padding:0.6rem 1rem;margin-bottom:1rem;font-family:\'DM Sans\',sans-serif;'
-                    f'font-size:13px;color:#f59e0b"><strong>Quality flags:</strong><ul style="margin:0.3rem 0 0 1rem;padding:0">{notes_html}</ul></div>',
-                    unsafe_allow_html=True,
-                )
-
-            # Patient / Doctor info
-            pm1, pm2 = st.columns(2)
-            with pm1:
-                st.markdown(f"""
-                <div class="meta-card">
-                    <div class="meta-row"><span class="meta-key">Patient</span><span class="meta-val">{meta.get('patient_name','')} ({meta.get('age','')}yo {meta.get('gender','')})</span></div>
-                    <div class="meta-row"><span class="meta-key">Chief Complaint</span><span class="meta-val">{meta.get('chief_complaint','')}</span></div>
-                    <div class="meta-row"><span class="meta-key">Medications</span><span class="meta-val">{', '.join(meta.get('current_medications',[]))}</span></div>
-                    <div class="meta-row"><span class="meta-key">Allergies</span><span class="meta-val">{meta.get('allergies','')}</span></div>
-                </div>
-                """, unsafe_allow_html=True)
-            with pm2:
-                vitals = meta.get("vitals", {})
-                st.markdown(f"""
-                <div class="meta-card">
-                    <div class="meta-row"><span class="meta-key">Doctor</span><span class="meta-val">{meta.get('doctor','')}</span></div>
-                    <div class="meta-row"><span class="meta-key">Specialty</span><span class="meta-val">{meta.get('specialty','')}</span></div>
-                    <div class="meta-row"><span class="meta-key">Blood Pressure</span><span class="meta-val">{vitals.get('blood_pressure','—')}</span></div>
-                    <div class="meta-row"><span class="meta-key">Heart Rate</span><span class="meta-val">{vitals.get('heart_rate','—')}</span></div>
-                    <div class="meta-row"><span class="meta-key">BMI</span><span class="meta-val">{vitals.get('bmi','—')}</span></div>
-                </div>
-                """, unsafe_allow_html=True)
-
-            st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
-
-            # Conversation turns
-            turns_html = ""
-            for turn in conv.get("turns", []):
-                role    = turn.get("role", "")
-                speaker = turn.get("speaker", role.title())
-                text    = turn.get("text", "").replace("<", "&lt;").replace(">", "&gt;")
-                if role == "doctor":
-                    turns_html += f"""
-                    <div class="turn-doctor">
-                        <div class="speaker-label">🩺 {speaker}</div>
-                        {text}
-                    </div>"""
+        def _render_log(lines):
+            html_lines = []
+            for ln in lines[-30:]:
+                safe = escape(ln)
+                if "✓" in ln or "complete" in ln.lower() or "done" in ln.lower():
+                    html_lines.append(f'<span class="ok">{safe}</span>')
+                elif "error" in ln.lower() or "✗" in ln or "fail" in ln.lower():
+                    html_lines.append(f'<span class="err">{safe}</span>')
                 else:
-                    turns_html += f"""
-                    <div class="turn-patient">
-                        <div class="speaker-label">🧑 {speaker}</div>
-                        {text}
-                    </div>"""
+                    html_lines.append(f'<span class="info">{safe}</span>')
+            body = "\n".join(html_lines) if html_lines else "Starting…"
+            log_placeholder.markdown(f'<div class="log">{body}</div>', unsafe_allow_html=True)
 
-            st.markdown(turns_html, unsafe_allow_html=True)
+        def progress_callback(done, total, message):
+            pct = int((done / total) * 100)
+            progress_placeholder.progress(pct)
+            log_lines.append(message)
+            _render_log(log_lines)
 
-            # Clinical summary
-            summary = conv.get("clinical_summary", {})
-            if summary:
-                with st.expander("Clinical Summary"):
-                    st.write(f"**Assessment:** {summary.get('assessment','')}")
-                    st.write(f"**Plan:** {summary.get('plan','')}")
-                    st.write(f"**Follow-up:** {summary.get('follow_up','')}")
+        log_lines.append(f"Starting batch: {n} conversations | {tab_language} | {tab_condition}")
+        _render_log(log_lines)
 
-# ══════════════════════════════════════════════════════════════════════════════
-# TAB 3 — ANALYTICS
-# ══════════════════════════════════════════════════════════════════════════════
-with tab_analytics:
-    batches = _load_all_batches()
+        with st.spinner(f"Generating {n} conversations…"):
+            result = run_batch(
+                n=n,
+                condition=condition,
+                language=tab_language,
+                progress_callback=progress_callback,
+                max_workers=tab_workers,
+                spec=spec,
+            )
+        load_all_batches.clear()
 
-    if not batches:
-        st.info("No data yet. Generate a batch to see analytics.")
-    else:
-        # Collect all conversations
-        all_convs = []
-        for _, d in batches:
-            for c in d.get("conversations", []):
-                m = c.get("metadata", {})
-                all_convs.append({
-                    "batch_id":   d.get("batch_id", ""),
-                    "patient":    m.get("patient_name", ""),
-                    "condition":  m.get("condition", ""),
-                    "language":   m.get("language", "English"),
-                    "age":        m.get("age", ""),
-                    "gender":     m.get("gender", ""),
-                    "visit_type": m.get("visit_type", ""),
-                    "turns":      c.get("turn_count", 0),
-                    "doctor":     m.get("doctor", ""),
-                    "specialty":  m.get("specialty", ""),
-                })
-
-        df_all = pd.DataFrame(all_convs)
-
-        # Charts row
-        ch1, ch2 = st.columns(2, gap="large")
-
-        with ch1:
-            st.markdown('<div class="section-title">Condition Distribution</div>', unsafe_allow_html=True)
-            if not df_all.empty:
-                cond_counts = df_all["condition"].value_counts().head(12)
-                max_c = cond_counts.max() if len(cond_counts) else 1
-                bars_html = ""
-                for cond, cnt in cond_counts.items():
-                    pct = int((cnt / max_c) * 100)
-                    bars_html += f"""
-                    <div class="bar-wrap">
-                        <div class="bar-label"><span>{cond}</span><span>{cnt}</span></div>
-                        <div class="bar-track"><div class="bar-fill" style="width:{pct}%"></div></div>
-                    </div>"""
-                st.markdown(f'<div style="background:#2a3040;border:1px solid #3d4354;border-radius:12px;padding:1.2rem">{bars_html}</div>',
-                            unsafe_allow_html=True)
-
-        with ch2:
-            st.markdown('<div class="section-title">Language Distribution</div>', unsafe_allow_html=True)
-            if not df_all.empty:
-                lang_counts = df_all["language"].value_counts()
-                max_l = lang_counts.max() if len(lang_counts) else 1
-                lang_colors = {
-                    "English": "#e05d38", "Spanish": "#86a7c8",
-                    "French": "#22c55e", "Mandarin": "#f59e0b", "Portuguese": "#a3a3a3",
-                }
-                bars_html = ""
-                for lang, cnt in lang_counts.items():
-                    pct = int((cnt / max_l) * 100)
-                    color = lang_colors.get(lang, "#e05d38")
-                    bars_html += f"""
-                    <div class="bar-wrap">
-                        <div class="bar-label"><span>{lang}</span><span>{cnt}</span></div>
-                        <div class="bar-track"><div class="bar-fill" style="width:{pct}%;background-color:{color}"></div></div>
-                    </div>"""
-                st.markdown(f'<div style="background:#2a3040;border:1px solid #3d4354;border-radius:12px;padding:1.2rem">{bars_html}</div>',
-                            unsafe_allow_html=True)
-
-        st.markdown("<div style='height:1.5rem'></div>", unsafe_allow_html=True)
-
-        # Summary metrics
-        if not df_all.empty:
-            am1, am2, am3, am4 = st.columns(4)
-            am1.metric("Total Conversations", f"{len(df_all):,}")
-            am2.metric("Unique Conditions", df_all["condition"].nunique())
-            am3.metric("Languages", df_all["language"].nunique())
-            am4.metric("Avg Turns", f"{df_all['turns'].mean():.1f}")
+        progress_placeholder.progress(100)
+        log_lines.append(f"✓ Batch {result['batch_id']} complete: {result['generated']} generated, {result['errors']} errors")
+        _render_log(log_lines)
 
         st.markdown("<div style='height:1rem'></div>", unsafe_allow_html=True)
-        st.markdown('<div class="section-title">Full Dataset Table</div>', unsafe_allow_html=True)
 
-        if not df_all.empty:
-            display_df = df_all[["batch_id", "patient", "condition", "language", "age", "gender", "visit_type", "turns", "doctor", "specialty"]]
-            st.dataframe(display_df, use_container_width=True, hide_index=True)
+        rm1, rm2, rm3, rm4, rm5, rm6 = st.columns(6)
+        rm1.metric("Generated", result["generated"])
+        rm2.metric("Passed", result.get("passed", result["generated"]))
+        rm3.metric("Flagged", result.get("flagged", 0))
+        rm4.metric("Errors", result["errors"])
+        rm5.metric("Elapsed", f"{result['elapsed_seconds']}s")
+        rm6.metric("Avg per visit", f"{result['avg_seconds_per_conversation']}s")
+
+        st.markdown("<div style='height:0.6rem'></div>", unsafe_allow_html=True)
+
+        dl1, dl2 = st.columns(2)
+        with open(result["json_path"], "rb") as f:
+            dl1.download_button("Download JSON", f, file_name=Path(result["json_path"]).name,
+                                mime="application/json", use_container_width=True, key="dl_json_gen")
+        with open(result["csv_path"], "rb") as f:
+            dl2.download_button("Download CSV", f, file_name=Path(result["csv_path"]).name,
+                                mime="text/csv", use_container_width=True, key="dl_csv_gen")
+
+        if result.get("flag_log"):
+            with st.expander(f"Quality flags ({len(result['flag_log'])} conversations)"):
+                st.json(result["flag_log"])
+
+        if result["error_log"]:
+            with st.expander(f"Error log ({len(result['error_log'])} errors)"):
+                st.json(result["error_log"])
+
+# ── Footer ─────────────────────────────────────────────────────────────────────
+html(f"""
+<footer class="foot">
+  <span>Built by Drevon Bullock · 2026</span>
+</footer>
+""")
